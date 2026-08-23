@@ -100,6 +100,7 @@
         /* Блок поисковой строки */
         .search-container {
             flex: 1;
+            min-width: 0; /* Предотвращает выталкивание элементов из флекса */
             max-width: 640px;
         }
 
@@ -133,6 +134,7 @@
 
         .search-input {
             flex: 1;
+            min-width: 0;
             border: none;
             outline: none;
             background: transparent;
@@ -153,6 +155,7 @@
             border-radius: 50%;
             transition: all 0.2s ease;
             color: #5f6368;
+            flex-shrink: 0;
         }
 
         .search-btn:hover {
@@ -380,7 +383,7 @@
             border-radius: 20px;
             padding: 24px;
             width: 100%;
-            max-width: 440px;
+            max-width: 480px;
             box-shadow: 0 12px 36px rgba(0,0,0,0.25);
         }
 
@@ -425,9 +428,9 @@
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 6px;
-            max-height: 140px;
+            max-height: 180px;
             overflow-y: auto;
-            padding: 6px;
+            padding: 8px;
             background: #f8f9fa;
             border: 1.5px solid #dadce0;
             border-radius: 10px;
@@ -442,6 +445,11 @@
             cursor: pointer;
             background: #ffffff;
             border: 1px solid transparent;
+        }
+
+        .icon-opt:hover {
+            border-color: #1a73e8;
+            background: #e8f0fe;
         }
 
         .icon-opt.selected {
@@ -501,20 +509,23 @@
         /* Оптимизация под мобильные экраны */
         @media (max-width: 480px) {
             body {
-                padding: 20px 8px;
+                padding: 20px 6px; /* Уменьшили боковые отступы экрана */
             }
             .clock-time {
-                font-size: 64px;
+                font-size: 60px;
             }
             .clock-date {
                 font-size: 15px;
             }
             .search-wrapper {
-                gap: 8px;
+                gap: 6px; /* Компактный отступ между поиском и кнопками */
             }
             .icon-btn {
-                width: 40px;
-                height: 40px;
+                width: 38px;
+                height: 38px;
+            }
+            .icon-btn .material-symbols-outlined {
+                font-size: 20px;
             }
             .cards-container {
                 grid-template-columns: repeat(3, 1fr);
@@ -545,6 +556,9 @@
             }
             .cards-container.list-mode .service-title {
                 font-size: 12px;
+            }
+            .icons-picker-grid {
+                grid-template-columns: repeat(5, 1fr);
             }
         }
     </style>
@@ -654,12 +668,24 @@
         const ACCESS_PIN = '1234';
 
         const AVAILABLE_ICONS = [
-            'auto_awesome', 'menu_book', 'mail', 'calendar_month', 'task_alt', 'lightbulb',
-            'cloud', 'web', 'description', 'table_view', 'slideshow', 'format_list_bulleted',
-            'photo', 'translate', 'videocam', 'chat', 'play_circle', 'library_music',
-            'map', 'public', 'shop', 'newspaper', 'contacts', 'password',
-            'account_balance_wallet', 'code', 'flight', 'bar_chart', 'bookmark', 'link',
-            'terminal', 'developer_board', 'folder', 'star', 'smart_toy', 'workspaces'
+            'mail', 'calendar_month', 'task_alt', 'lightbulb', 'cloud', 'web',
+            'description', 'table_view', 'slideshow', 'format_list_bulleted', 'photo',
+            'translate', 'videocam', 'chat', 'play_circle', 'library_music', 'map',
+            'public', 'shop', 'newspaper', 'contacts', 'password', 'account_balance_wallet',
+            'code', 'flight', 'bar_chart', 'auto_awesome', 'menu_book', 'workspaces',
+            'link', 'bookmark', 'star', 'folder', 'terminal', 'developer_board',
+            'smart_toy', 'home', 'settings', 'search', 'shopping_cart', 'favorite',
+            'build', 'palette', 'camera', 'headphones', 'movie', 'sports_esports',
+            'fitness_center', 'restaurant', 'local_cafe', 'flight_takeoff', 'directions_car',
+            'train', 'local_shipping', 'security', 'verified', 'language', 'extension',
+            'bolt', 'science', 'psychology', 'construction', 'dns', 'router', 'devices',
+            'phone_iphone', 'watch', 'laptop', 'tv', 'speaker', 'videogame_asset', 'casino', 'pest_control',
+            'payments', 'receipt_long', 'analytics', 'trending_up', 'savings', 'account_balance',
+            'storefront', 'inventory_2', 'badge', 'support_agent', 'campaign', 'pie_chart',
+            'school', 'history_edu', 'import_contacts', 'emoji_objects', 'verified_user',
+            'shield', 'lock', 'key', 'vpn_key', 'hub', 'lan', 'wifi',
+            'storage', 'cloud_sync', 'download', 'upload', 'sync', 'refresh', 'update',
+            'domain', 'apartment', 'location_city', 'agriculture', 'factory', 'warehouse'
         ];
 
         let selectedIcon = 'link';
