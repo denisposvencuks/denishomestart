@@ -3,16 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Стартовая Страница</title>
-    
-    <!-- PWA манифест и мета-теги -->
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#1a73e8">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="StartPage">
-
+    <title>Моя Стартовая Страница</title>
     <!-- Официальные Google Fonts: Exo 2 и иконки Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,7 +100,7 @@
         /* Блок поисковой строки */
         .search-container {
             flex: 1;
-            min-width: 0;
+            min-width: 0; /* Предотвращает выталкивание элементов из флекса */
             max-width: 640px;
         }
 
@@ -229,10 +220,6 @@
             font-size: 22px;
             margin: 0;
             color: inherit;
-        }
-
-        #pwaInstallBtn {
-            color: #1a73e8;
         }
 
         /* Контейнер карточек: Режим Сетки */
@@ -522,7 +509,7 @@
         /* Оптимизация под мобильные экраны */
         @media (max-width: 480px) {
             body {
-                padding: 20px 6px;
+                padding: 20px 6px; /* Уменьшили боковые отступы экрана */
             }
             .clock-time {
                 font-size: 60px;
@@ -531,7 +518,7 @@
                 font-size: 15px;
             }
             .search-wrapper {
-                gap: 6px;
+                gap: 6px; /* Компактный отступ между поиском и кнопками */
             }
             .icon-btn {
                 width: 38px;
@@ -604,11 +591,6 @@
             </form>
         </div>
 
-        <!-- Кнопка установки PWA -->
-        <button type="button" id="pwaInstallBtn" class="icon-btn" title="Установить приложение" style="display: none;">
-            <span class="material-symbols-outlined">install_mobile</span>
-        </button>
-
         <!-- Кнопка добавления нового сервиса -->
         <button type="button" class="icon-btn" title="Добавить сервис" onclick="requestPinForAdd()">
             <span class="material-symbols-outlined">add</span>
@@ -620,7 +602,7 @@
         </button>
     </div>
 
-    <!-- Контейнер карточек -->
+    <!-- Контейнер карточек (динамический из Google Таблицы) -->
     <div id="cardsContainer" class="cards-container"></div>
 
     <!-- Модальное окно запроса ПИН-кода -->
@@ -680,40 +662,9 @@
 
     <!-- Скрипты -->
     <script>
-        // Регистрация Service Worker и обработка PWA
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('SW зарегистрирован:', reg.scope))
-                    .catch(err => console.warn('Ошибка SW:', err));
-            });
-        }
-
-        let deferredPrompt = null;
-        const pwaInstallBtn = document.getElementById('pwaInstallBtn');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            pwaInstallBtn.style.display = 'flex';
-        });
-
-        pwaInstallBtn.addEventListener('click', async () => {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            console.log('Результат установки:', outcome);
-            deferredPrompt = null;
-            pwaInstallBtn.style.display = 'none';
-        });
-
-        window.addEventListener('appinstalled', () => {
-            pwaInstallBtn.style.display = 'none';
-            deferredPrompt = null;
-        });
-
-        // Логика интеграции с Google Таблицей
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec';
+
+        // НАСТРОЙТЕ СЕКРЕТНЫЙ ПИН-КОД ЗДЕСЬ
         const ACCESS_PIN = '1234';
 
         const AVAILABLE_ICONS = [
@@ -939,7 +890,7 @@
             if (e.target.id === 'pinModalOverlay') closePinModal();
         });
 
-        // Часы и дата
+        // Обновление 24-часового времени и даты
         function updateClock() {
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
@@ -953,7 +904,7 @@
         updateClock();
         setInterval(updateClock, 1000);
 
-        // Режим ИИ Google
+        // Переключение режимов поиска (Обычный / ИИ)
         let isAIMode = false;
 
         function toggleAIMode() {
@@ -986,7 +937,7 @@
             input.focus();
         }
 
-        // Переключение Сетка / Список
+        // Переключение вида (Сетка / Список) с сохранением состояния
         function applyLayout(mode) {
             const container = document.getElementById('cardsContainer');
             const icon = document.getElementById('layoutIcon');
@@ -1007,6 +958,7 @@
             applyLayout(newMode);
         }
 
+        // Восстановление сохраненного режима при загрузке страницы
         const savedLayout = localStorage.getItem('homepage_layout_second') || 'grid';
         applyLayout(savedLayout);
         fetchServices();
