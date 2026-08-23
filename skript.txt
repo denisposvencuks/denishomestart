@@ -5,6 +5,33 @@ function doGet(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
     
+    // Перестановка / Изменение порядка всех ссылок
+    if (e && e.parameter && e.parameter.action === 'reorder') {
+      try {
+        var linksData = JSON.parse(e.parameter.data || '[]');
+        if (Array.isArray(linksData) && linksData.length > 0) {
+          var header = sheet.getRange(1, 1, 1, 5).getValues()[0];
+          var newRows = [header];
+
+          for (var r = 0; r < linksData.length; r++) {
+            newRows.push([
+              linksData[r].id || '',
+              linksData[r].title || '',
+              linksData[r].url || '',
+              linksData[r].icon || 'link',
+              linksData[r].color || '#1a73e8'
+            ]);
+          }
+
+          sheet.clearContents();
+          sheet.getRange(1, 1, newRows.length, 5).setValues(newRows);
+        }
+      } catch (err) {}
+      
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     // Добавление ссылки
     if (e && e.parameter && e.parameter.action === 'add') {
       var nextRow = sheet.getLastRow() + 1;
