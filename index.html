@@ -558,8 +558,7 @@
     </div>
 
     <script>
-        // ВСТАВЬТЕ СЮДА ВАШ URL ВЕБ-ПРИЛОЖЕНИЯ ИЗ GOOGLE APPS SCRIPT
-        const SCRIPT_URL = 'ВАШ_URL_ИЗ_APPS_SCRIPT';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec';
 
         const DEFAULT_SERVICES = [
             { title: 'Gemini', url: 'https://gemini.google.com/', icon: 'auto_awesome', color: '#8e24aa' },
@@ -604,14 +603,14 @@
         let selectedIcon = 'link';
         let currentServices = [];
 
-        async function fetchServices() {
-            if (!SCRIPT_URL || SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec') {
-                const local = localStorage.getItem('homepage_links_db');
-                currentServices = local ? JSON.parse(local) : DEFAULT_SERVICES;
-                renderCards();
-                return;
-            }
+        // Функция отправки в Google Apps Script без CORS блокировок
+        function sendToGoogleScript(params) {
+            const query = new URLSearchParams(params).toString();
+            const beacon = new Image();
+            beacon.src = `${SCRIPT_URL}?${query}`;
+        }
 
+        async function fetchServices() {
             try {
                 const response = await fetch(SCRIPT_URL);
                 const data = await response.json();
@@ -623,7 +622,7 @@
                     currentServices = local ? JSON.parse(local) : DEFAULT_SERVICES;
                 }
             } catch (err) {
-                console.warn('Ошибка загрузки из облака, используем локальные данные:', err);
+                console.warn('Загрузка из кэша:', err);
                 const local = localStorage.getItem('homepage_links_db');
                 currentServices = local ? JSON.parse(local) : DEFAULT_SERVICES;
             }
@@ -652,7 +651,7 @@
             });
         }
 
-        async function deleteService(event, index) {
+        function deleteService(event, index) {
             event.preventDefault();
             event.stopPropagation();
             const target = currentServices[index];
@@ -660,24 +659,12 @@
             localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
             renderCards();
 
-            if (SCRIPT_URL && SCRIPT_URL !== 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec') {
-                const deletePayload = {
-                    action: 'delete',
-                    title: target.title,
-                    url: target.url
-                };
-                try {
-                    await fetch(SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify(deletePayload)
-                    });
-                } catch (e) {
-                    const getParams = new URLSearchParams(deletePayload).toString();
-                    fetch(`${SCRIPT_URL}?${getParams}`, { mode: 'no-cors' });
-                }
-            }
+            // Отправляем команду удаления в Google Script
+            sendToGoogleScript({
+                action: 'delete',
+                title: target.title,
+                url: target.url
+            });
         }
 
         function initIconsGrid() {
@@ -715,7 +702,7 @@
             document.getElementById('siteColorHex').textContent = e.target.value;
         });
 
-        async function saveNewService() {
+        function saveNewService() {
             const title = document.getElementById('siteTitle').value.trim();
             let url = document.getElementById('siteUrl').value.trim();
             const color = document.getElementById('siteColor').value;
@@ -729,32 +716,20 @@
                 url = 'https://' + url;
             }
 
-            const newService = {
-                action: 'add',
-                title: title,
-                url: url,
-                icon: selectedIcon,
-                color: color
-            };
-
+            // Мгновенное добавление на экран и в локальную память
             currentServices.push({ title: title, url: url, icon: selectedIcon, color: color });
             localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
             renderCards();
             closeAddModal();
 
-            if (SCRIPT_URL && SCRIPT_URL !== 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec') {
-                try {
-                    await fetch(SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify(newService)
-                    });
-                } catch (err) {
-                    const getParams = new URLSearchParams(newService).toString();
-                    fetch(`${SCRIPT_URL}?${getParams}`, { mode: 'no-cors' });
-                }
-            }
+            // Гарантированная отправка в Google Таблицу
+            sendToGoogleScript({
+                action: 'add',
+                title: title,
+                url: url,
+                icon: selectedIcon,
+                color: color
+            });
         }
 
         document.getElementById('modalOverlay').addEventListener('click', (e) => {
