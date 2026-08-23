@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Моя Стартовая Страница</title>
+    <!-- Google Fonts: Exo 2 и иконки Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
@@ -557,7 +558,7 @@
     </div>
 
     <script>
-        // ВСТАВЬТЕ СЮДА ВАШ URL ИЗ GOOGLE APPS SCRIPT
+        // ВСТАВЬТЕ СЮДА ВАШ URL ВЕБ-ПРИЛОЖЕНИЯ ИЗ GOOGLE APPS SCRIPT
         const SCRIPT_URL = 'ВАШ_URL_ИЗ_APPS_SCRIPT';
 
         const DEFAULT_SERVICES = [
@@ -603,10 +604,8 @@
         let selectedIcon = 'link';
         let currentServices = [];
 
-        // Синхронизация с облачной базой
         async function fetchServices() {
-            // Если URL не настроен, используем локальные дефолтные
-            if (!SCRIPT_URL || SCRIPT_URL === 'ВАШ_URL_ИЗ_APPS_SCRIPT') {
+            if (!SCRIPT_URL || SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec') {
                 const local = localStorage.getItem('homepage_links_db');
                 currentServices = local ? JSON.parse(local) : DEFAULT_SERVICES;
                 renderCards();
@@ -618,15 +617,16 @@
                 const data = await response.json();
                 if (Array.isArray(data) && data.length > 0) {
                     currentServices = data;
+                    localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
                 } else {
-                    currentServices = DEFAULT_SERVICES;
+                    const local = localStorage.getItem('homepage_links_db');
+                    currentServices = local ? JSON.parse(local) : DEFAULT_SERVICES;
                 }
             } catch (err) {
-                console.warn('Не удалось загрузить из сети, берем локальный кэш:', err);
+                console.warn('Ошибка загрузки из облака, используем локальные данные:', err);
                 const local = localStorage.getItem('homepage_links_db');
                 currentServices = local ? JSON.parse(local) : DEFAULT_SERVICES;
             }
-            localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
             renderCards();
         }
 
@@ -660,14 +660,22 @@
             localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
             renderCards();
 
-            if (SCRIPT_URL && SCRIPT_URL !== 'ВАШ_URL_ИЗ_APPS_SCRIPT') {
+            if (SCRIPT_URL && SCRIPT_URL !== 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec') {
+                const deletePayload = {
+                    action: 'delete',
+                    title: target.title,
+                    url: target.url
+                };
                 try {
                     await fetch(SCRIPT_URL, {
                         method: 'POST',
-                        body: JSON.stringify({ action: 'delete', title: target.title, url: target.url })
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(deletePayload)
                     });
                 } catch (e) {
-                    console.error('Ошибка удаления из облака', e);
+                    const getParams = new URLSearchParams(deletePayload).toString();
+                    fetch(`${SCRIPT_URL}?${getParams}`, { mode: 'no-cors' });
                 }
             }
         }
@@ -721,7 +729,7 @@
                 url = 'https://' + url;
             }
 
-            const newItem = {
+            const newService = {
                 action: 'add',
                 title: title,
                 url: url,
@@ -729,21 +737,22 @@
                 color: color
             };
 
-            // Мгновенно добавляем на экран
             currentServices.push({ title: title, url: url, icon: selectedIcon, color: color });
             localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
             renderCards();
             closeAddModal();
 
-            // Отправляем в онлайн-таблицу
             if (SCRIPT_URL && SCRIPT_URL !== 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec') {
                 try {
                     await fetch(SCRIPT_URL, {
                         method: 'POST',
-                        body: JSON.stringify(newItem)
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(newService)
                     });
                 } catch (err) {
-                    console.error('Ошибка записи в облачную базу:', err);
+                    const getParams = new URLSearchParams(newService).toString();
+                    fetch(`${SCRIPT_URL}?${getParams}`, { mode: 'no-cors' });
                 }
             }
         }
