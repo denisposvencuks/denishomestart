@@ -1,5 +1,5 @@
 {
-  "name": "Стартовая Страница",
+  "name": "Start Page",
   "short_name": "StartPage",
   "start_url": "./",
   "scope": "./",
