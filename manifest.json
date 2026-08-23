@@ -1,6 +1,6 @@
 {
   "name": "Стартовая Страница",
-  "short_name": "DenisWork",
+  "short_name": "StartPage",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
