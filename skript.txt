@@ -1,0 +1,98 @@
+function doGet(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(15000);
+
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    
+    // Перестановка / Изменение порядка всех ссылок
+    if (e && e.parameter && e.parameter.action === 'reorder') {
+      try {
+        var linksData = JSON.parse(e.parameter.data || '[]');
+        if (Array.isArray(linksData) && linksData.length > 0) {
+          var header = sheet.getRange(1, 1, 1, 5).getValues()[0];
+          var newRows = [header];
+
+          for (var r = 0; r < linksData.length; r++) {
+            newRows.push([
+              linksData[r].id || '',
+              linksData[r].title || '',
+              linksData[r].url || '',
+              linksData[r].icon || 'link',
+              linksData[r].color || '#1a73e8'
+            ]);
+          }
+
+          sheet.clearContents();
+          sheet.getRange(1, 1, newRows.length, 5).setValues(newRows);
+        }
+      } catch (err) {}
+      
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Добавление ссылки
+    if (e && e.parameter && e.parameter.action === 'add') {
+      var nextRow = sheet.getLastRow() + 1;
+      sheet.getRange(nextRow, 1, 1, 5).setValues([[
+        e.parameter.id || String(new Date().getTime()),
+        e.parameter.title || '',
+        e.parameter.url || '',
+        e.parameter.icon || 'link',
+        e.parameter.color || '#1a73e8'
+      ]]);
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Удаление ссылки по ID или URL
+    if (e && e.parameter && e.parameter.action === 'delete') {
+      var data = sheet.getDataRange().getValues();
+      var targetId = String(e.parameter.id || '').trim();
+      var targetUrl = String(e.parameter.url || '').trim();
+      var filtered = [data[0]]; // Заголовок
+
+      for (var i = 1; i < data.length; i++) {
+        var rowId = String(data[i][0]).trim();
+        var rowUrl = String(data[i][2]).trim();
+        
+        var isMatch = (targetId && rowId === targetId) || (!targetId && rowUrl === targetUrl);
+        if (!isMatch && data[i][1]) {
+          filtered.push(data[i]);
+        }
+      }
+
+      sheet.clearContents();
+      if (filtered.length > 0) {
+        sheet.getRange(1, 1, filtered.length, filtered[0].length).setValues(filtered);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Чтение всех ссылок (Колонки: ID | Название | URL | Иконка | Цвет)
+    var data = sheet.getDataRange().getValues();
+    var links = [];
+    for (var j = 1; j < data.length; j++) {
+      if (data[j][1]) {
+        links.push({
+          id: String(data[j][0] || j),
+          title: String(data[j][1]),
+          url: String(data[j][2]),
+          icon: String(data[j][3] || 'link'),
+          color: String(data[j][4] || '#1a73e8')
+        });
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify(links))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doPost(e) {
+  return doGet(e);
+}
