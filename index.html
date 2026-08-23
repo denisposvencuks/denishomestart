@@ -6,7 +6,7 @@
     <title>Моя Стартовая Страница</title>
     
     <!-- PWA манифест и мета-теги -->
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#1a73e8">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -231,7 +231,6 @@
             color: inherit;
         }
 
-        /* Специфический стиль для кнопки PWA-установки */
         #pwaInstallBtn {
             color: #1a73e8;
         }
@@ -605,7 +604,7 @@
             </form>
         </div>
 
-        <!-- Кнопка установки PWA (по умолчанию скрыта, появляется при готовности) -->
+        <!-- Кнопка установки PWA -->
         <button type="button" id="pwaInstallBtn" class="icon-btn" title="Установить приложение" style="display: none;">
             <span class="material-symbols-outlined">install_mobile</span>
         </button>
@@ -621,7 +620,7 @@
         </button>
     </div>
 
-    <!-- Контейнер карточек (динамический из Google Таблицы) -->
+    <!-- Контейнер карточек -->
     <div id="cardsContainer" class="cards-container"></div>
 
     <!-- Модальное окно запроса ПИН-кода -->
@@ -681,12 +680,10 @@
 
     <!-- Скрипты -->
     <script>
-        // ==========================================
-        // РЕГИСТРАЦИЯ SERVICE WORKER И ЛОГИКА PWA
-        // ==========================================
+        // Регистрация Service Worker и обработка PWA
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
+                navigator.serviceWorker.register('./sw.js')
                     .then(reg => console.log('SW зарегистрирован:', reg.scope))
                     .catch(err => console.warn('Ошибка SW:', err));
             });
@@ -705,7 +702,7 @@
             if (!deferredPrompt) return;
             deferredPrompt.prompt();
             const { outcome } = await deferredPrompt.userChoice;
-            console.log('Результат запроса установки:', outcome);
+            console.log('Результат установки:', outcome);
             deferredPrompt = null;
             pwaInstallBtn.style.display = 'none';
         });
@@ -715,9 +712,7 @@
             deferredPrompt = null;
         });
 
-        // ==========================================
-        // ОСНОВНАЯ ЛОГИКА ПРИЛОЖЕНИЯ
-        // ==========================================
+        // Логика интеграции с Google Таблицей
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec';
         const ACCESS_PIN = '1234';
 
@@ -944,7 +939,7 @@
             if (e.target.id === 'pinModalOverlay') closePinModal();
         });
 
-        // Обновление 24-часового времени и даты
+        // Часы и дата
         function updateClock() {
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
@@ -958,7 +953,7 @@
         updateClock();
         setInterval(updateClock, 1000);
 
-        // Переключение режимов поиска (Обычный / ИИ)
+        // Режим ИИ Google
         let isAIMode = false;
 
         function toggleAIMode() {
@@ -991,7 +986,7 @@
             input.focus();
         }
 
-        // Переключение вида (Сетка / Список) с сохранением состояния
+        // Переключение Сетка / Список
         function applyLayout(mode) {
             const container = document.getElementById('cardsContainer');
             const icon = document.getElementById('layoutIcon');
@@ -1012,7 +1007,6 @@
             applyLayout(newMode);
         }
 
-        // Восстановление сохраненного режима при загрузке страницы
         const savedLayout = localStorage.getItem('homepage_layout_second') || 'grid';
         applyLayout(savedLayout);
         fetchServices();
