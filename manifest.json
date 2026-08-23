@@ -1,23 +1,23 @@
 {
-  "name": "Denis Work",
-  "short_name": "DenisWork",
+  "name": "Start Page",
+  "short_name": "StartPage",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#1a73e8",
   "theme_color": "#1a73e8",
   "icons": [
     {
       "src": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/apps/default/48px.svg",
       "sizes": "48x48 192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "monochrome any maskable"
     },
     {
-      "src": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/workspaces/default/48px.svg",
+      "src": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/grid_view/default/48px.svg",
       "sizes": "48x48 192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "monochrome any maskable"
     }
   ]
 }
