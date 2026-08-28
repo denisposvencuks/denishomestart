@@ -15,18 +15,28 @@
             --card-bg: rgba(255, 255, 255, 0.94);
             --card-text: #3c4043;
             --container-bg: #ffffff;
+            --modal-bg: #ffffff;
+            --input-bg: #ffffff;
             --text-main: #202124;
             --text-sub: #5f6368;
             --border-color: #dadce0;
+            --icon-grid-bg: #f8f9fa;
+            --icon-opt-bg: #ffffff;
+            --icon-opt-hover: #e8f0fe;
         }
 
         body.dark-theme {
             --card-bg: rgba(32, 33, 36, 0.90);
             --card-text: #e8eaed;
             --container-bg: #292a2d;
+            --modal-bg: #292a2d;
+            --input-bg: #35373a;
             --text-main: #f1f3f4;
             --text-sub: #9aa0a6;
             --border-color: #5f6368;
+            --icon-grid-bg: #202124;
+            --icon-opt-bg: #35373a;
+            --icon-opt-hover: #484a4d;
             --bg-overlay-opacity: 0.55;
         }
 
@@ -279,7 +289,7 @@
         }
         .cal-badge {
             font-size: 11px;
-            background: rgba(26, 115, 232, 0.12);
+            background: rgba(26, 115, 232, 0.15);
             color: #1a73e8;
             padding: 2px 8px;
             border-radius: 6px;
@@ -448,12 +458,12 @@
         .cards-container.list-mode .service-title { font-size: 13.5px; max-width: 75%; }
         .cards-container.list-mode .card-actions-bar { top: 50%; right: 8px; transform: translateY(-50%); }
 
-        /* МОДАЛЬНЫЕ ОКНА */
+        /* МОДАЛЬНЫЕ ОКНА И ПОЛЯ ВВОДА */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(6px);
+            background-color: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -463,13 +473,14 @@
         .modal-overlay.active { display: flex; }
 
         .modal-content {
-            background-color: var(--container-bg);
+            background-color: var(--modal-bg);
             color: var(--text-main);
             border-radius: 20px;
             padding: 24px;
             width: 100%;
             max-width: 480px;
-            box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+            border: 1px solid var(--border-color);
         }
 
         .modal-title {
@@ -484,15 +495,43 @@
 
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-sub); }
+        
         .form-control {
             width: 100%;
             padding: 10px 14px;
             border-radius: 10px;
             border: 1.5px solid var(--border-color);
-            background: transparent;
+            background-color: var(--input-bg);
             color: var(--text-main);
             font-size: 14px;
             outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #1a73e8;
+        }
+
+        /* Исправление контрастности select и option */
+        select.form-control {
+            cursor: pointer;
+            color-scheme: light dark;
+        }
+        
+        body.dark-theme select.form-control {
+            background-color: #35373a;
+            color: #ffffff;
+        }
+
+        select.form-control option {
+            background-color: var(--modal-bg);
+            color: var(--text-main);
+            padding: 8px;
+        }
+
+        body.dark-theme select.form-control option {
+            background-color: #292a2d;
+            color: #ffffff;
         }
 
         .icons-picker-grid {
@@ -502,16 +541,17 @@
             max-height: 150px;
             overflow-y: auto;
             padding: 8px;
-            background: rgba(0,0,0,0.03);
+            background: var(--icon-grid-bg);
             border: 1.5px solid var(--border-color);
             border-radius: 10px;
         }
         .icon-opt {
             display: flex; align-items: center; justify-content: center;
             height: 38px; border-radius: 8px; cursor: pointer;
-            background: var(--container-bg); border: 1px solid transparent;
+            background: var(--icon-opt-bg); border: 1px solid transparent;
+            color: var(--text-main);
         }
-        .icon-opt:hover { border-color: #1a73e8; background: #e8f0fe; }
+        .icon-opt:hover { border-color: #1a73e8; background: var(--icon-opt-hover); }
         .icon-opt.selected { border-color: #1a73e8; background: #1a73e8; color: #ffffff; }
         .icon-opt .material-symbols-outlined { font-size: 20px; margin: 0; color: inherit; }
 
@@ -526,7 +566,7 @@
             padding: 9px 18px; border-radius: 8px; font-size: 13.5px;
             font-weight: 600; cursor: pointer; border: none;
         }
-        .modal-btn.cancel { background-color: rgba(0,0,0,0.06); color: var(--text-main); }
+        .modal-btn.cancel { background-color: var(--input-bg); color: var(--text-main); border: 1px solid var(--border-color); }
         .modal-btn.save { background-color: #1a73e8; color: #ffffff; }
 
         .setting-row {
@@ -545,7 +585,7 @@
 </head>
 <body>
 
-    <!-- 1. Центрированный блок часов и погоды -->
+    <!-- 1. Часы и погода -->
     <div class="header-widget-wrap">
         <div id="clockTime" class="clock-time">00:00</div>
         <div class="header-sub-row">
@@ -558,7 +598,7 @@
         </div>
     </div>
 
-    <!-- 2. Симметричная поисковая строка со встроенными кнопками -->
+    <!-- 2. Поисковая строка -->
     <div class="search-container">
         <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
             <button type="button" id="aiToggleBtn" class="search-inner-btn ai-btn" title="Режим ИИ Google" onclick="toggleAIMode()">
@@ -591,13 +631,13 @@
         </form>
     </div>
 
-    <!-- 3. Виджет календаря с аккуратным бейджем -->
+    <!-- 3. Календарь -->
     <div id="calendarStrip" class="calendar-strip" onclick="fetchCalendarEvents(true)" title="Нажмите для обновления календаря">
         <span class="material-symbols-outlined">event</span>
         <div id="calendarEventText" class="cal-event-text">Загрузка событий календаря...</div>
     </div>
 
-    <!-- 4. Вкладки категорий -->
+    <!-- 4. Категории -->
     <div class="categories-nav" id="categoriesNav">
         <button class="category-tab active" onclick="setCategory('Все')">Все</button>
         <button class="category-tab" onclick="setCategory('Личное')">Личное</button>
@@ -606,7 +646,7 @@
         <button class="category-tab" onclick="setCategory('Другое')">Другое</button>
     </div>
 
-    <!-- 5. Контейнер кубиков -->
+    <!-- 5. Кубики -->
     <div id="cardsContainer" class="cards-container"></div>
 
     <div id="bgLayer"></div>
@@ -876,7 +916,6 @@
             }
         }
 
-        // Режим редактирования и PIN
         function handleEditModeClick() {
             if (isEditMode) {
                 isEditMode = false;
@@ -919,7 +958,6 @@
             if (e.key === 'Enter') verifyPin();
         });
 
-        // Модальное окно сервисов
         function initIconsGrid() {
             const grid = document.getElementById('iconsGrid');
             grid.innerHTML = '';
@@ -942,7 +980,7 @@
             document.getElementById('modalHeaderIcon').textContent = 'add_link';
             document.getElementById('siteTitle').value = '';
             document.getElementById('siteUrl').value = '';
-            document.getElementById('siteCategory').value = currentCategory === 'Все' ? 'Работа' : currentCategory;
+            document.getElementById('siteCategory').value = currentCategory === 'Все' ? 'Личное' : currentCategory;
             document.getElementById('siteColor').value = '#1a73e8';
             document.getElementById('siteColorHex').textContent = '#1a73e8';
             selectedIcon = 'link';
@@ -1054,7 +1092,6 @@
             });
         }
 
-        // Настройки
         async function openSettingsModal() {
             document.getElementById('settingsModalOverlay').classList.add('active');
             document.getElementById('themeSelect').value = localStorage.getItem('homepage_theme') || 'light';
@@ -1135,7 +1172,6 @@
             }
         }
 
-        // Погода
         async function fetchWeather(manual = false) {
             const descElem = document.getElementById('weatherDesc');
             if (manual) descElem.textContent = 'Обновление...';
@@ -1200,7 +1236,6 @@
             }
         }
 
-        // Календарь
         async function fetchCalendarEvents(manual = false) {
             const calText = document.getElementById('calendarEventText');
             if (manual) calText.textContent = 'Синхронизация...';
@@ -1241,7 +1276,6 @@
             }
         }
 
-        // Часы
         function updateClock() {
             const now = new Date();
             const hours = String(now.getHours()).padStart(2, '0');
@@ -1252,7 +1286,6 @@
             document.getElementById('clockDate').textContent = now.toLocaleDateString('ru-RU', options);
         }
 
-        // Режим ИИ поиска
         let isAIMode = false;
         function toggleAIMode() {
             isAIMode = !isAIMode;
