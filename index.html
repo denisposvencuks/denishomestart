@@ -38,7 +38,7 @@
         body {
             min-height: 100vh;
             margin: 0;
-            padding: 30px 12px 60px 12px;
+            padding: 36px 16px 60px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;    
@@ -70,100 +70,76 @@
             pointer-events: none; 
         }
 
-        /* Блок часов и погоды */
+        /* БЛОК ЧАСОВ И ПОГОДЫ */
         .header-widget-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            max-width: 760px;
-            width: 100%;
-            margin-top: 5px;
-            margin-bottom: 18px;
-            z-index: 1;
-        }
-
-        .clock-container {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            margin-bottom: 22px;
+            z-index: 1;
             user-select: none;
         }
 
         .clock-time {
-            font-size: 76px;
+            font-size: 80px;
             font-weight: 600;
             color: #ffffff;
             letter-spacing: 2px;
             line-height: 1;
             font-variant-numeric: tabular-nums;
-            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
         }
 
-        .clock-date {
-            font-size: 18px;
-            font-weight: 400;
-            color: #f1f3f4;
-            margin-top: 8px;
-            text-transform: capitalize;
-            letter-spacing: 0.5px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-        }
-
-        /* Виджет погоды */
-        .weather-badge {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(12px);
-            padding: 8px 14px;
-            border-radius: 20px;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-            user-select: none;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-        .weather-badge:hover {
-            background: rgba(255, 255, 255, 0.28);
-        }
-        .weather-icon {
-            font-size: 26px !important;
-            margin: 0 !important;
-            color: #ffeb3b !important;
-        }
-        .weather-temp {
-            font-size: 16px;
-            font-weight: 600;
-        }
-        .weather-desc {
-            font-size: 12px;
-            opacity: 0.9;
-        }
-
-        /* Поисковая строка */
-        .search-wrapper {
+        .header-sub-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            width: 100%;
-            max-width: 760px;
-            margin-bottom: 12px;
-            z-index: 1;
+            gap: 12px;
+            margin-top: 8px;
         }
 
+        .clock-date {
+            font-size: 16px;
+            font-weight: 500;
+            color: #f1f3f4;
+            text-transform: capitalize;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .weather-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(10px);
+            padding: 2px 10px 2px 8px;
+            border-radius: 20px;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .weather-pill:hover {
+            background: rgba(255, 255, 255, 0.32);
+            transform: translateY(-1px);
+        }
+        .weather-pill .material-symbols-outlined {
+            font-size: 18px !important;
+            margin: 0 !important;
+            color: #ffeb3b !important;
+        }
+
+        /* ПОИСКОВАЯ ПАНЕЛЬ С ВСТРОЕННЫМИ КНОПКАМИ */
         .search-container {
-            flex: 1;
-            min-width: 0;
-            max-width: 640px;
+            width: 100%;
+            max-width: 680px;
+            margin-bottom: 12px;
+            z-index: 1;
         }
 
         .search-box {
@@ -171,14 +147,15 @@
             align-items: center;
             background-color: var(--card-bg);
             border-radius: 28px;
-            padding: 4px 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            padding: 4px 8px 4px 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.14);
             transition: all 0.3s cubic-bezier(.25,.8,.25,1);
             border: 2px solid transparent;
+            backdrop-filter: blur(12px);
         }
 
         .search-box:focus-within {
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 26px rgba(0,0,0,0.22);
             background-color: var(--container-bg);
             border-color: #1a73e8;
             transform: translateY(-2px);
@@ -196,117 +173,140 @@
             background: transparent;
             font-size: 15px;
             color: var(--text-main);
-            padding: 8px 8px;
+            padding: 8px 10px;
             font-weight: 500;
         }
 
-        .search-btn, .ai-toggle-btn {
+        .search-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .search-inner-btn {
             background: none;
             border: none;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 6px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             transition: all 0.2s ease;
             color: var(--text-sub);
             flex-shrink: 0;
         }
 
-        .search-btn:hover {
-            background-color: rgba(0, 0, 0, 0.06);
+        .search-inner-btn:hover {
+            background-color: rgba(0, 0, 0, 0.07);
             color: #1a73e8;
         }
 
-        .ai-toggle-btn.active {
+        .search-inner-btn.ai-btn:hover {
+            color: #8e24aa;
+            background-color: rgba(142, 36, 170, 0.1);
+        }
+
+        .search-inner-btn.ai-btn.active {
             background: linear-gradient(135deg, #8e24aa, #1a73e8);
             box-shadow: 0 2px 6px rgba(142, 36, 170, 0.4);
         }
-        .ai-toggle-btn.active .material-symbols-outlined {
+        .search-inner-btn.ai-btn.active .material-symbols-outlined {
             color: #ffffff;
         }
 
-        .icon-btn {
-            background-color: var(--card-bg);
-            border: none;
-            outline: none;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            color: var(--text-sub);
-            transition: all 0.25s cubic-bezier(.25,.8,.25,1);
-            flex-shrink: 0;
-        }
-
-        .icon-btn:hover {
-            background-color: var(--container-bg);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
-            transform: translateY(-2px);
-            color: #1a73e8;
-        }
-
-        .icon-btn.active-mode {
+        .search-inner-btn.active-mode {
             background: #1a73e8;
             color: #ffffff;
         }
+        .search-inner-btn.active-mode .material-symbols-outlined {
+            color: #ffffff;
+        }
 
-        .icon-btn .material-symbols-outlined {
-            font-size: 22px;
+        .search-inner-btn .material-symbols-outlined {
+            font-size: 20px;
             margin: 0;
             color: inherit;
         }
 
-        /* Виджет календаря под поиском */
+        .search-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border-color);
+            margin: 0 4px;
+        }
+
+        /* ВИДЖЕТ КАЛЕНДАРЯ */
         .calendar-strip {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            max-width: 640px;
+            max-width: 680px;
             width: 100%;
-            margin-bottom: 16px;
-            padding: 6px 16px;
+            margin-bottom: 14px;
+            padding: 7px 18px;
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
             color: var(--text-main);
             font-size: 13px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
             z-index: 1;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .calendar-strip:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            background-color: var(--container-bg);
         }
         .calendar-strip .material-symbols-outlined {
             font-size: 18px;
             margin: 0;
             color: #1a73e8;
+            flex-shrink: 0;
         }
         .cal-event-text {
             font-weight: 500;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cal-badge {
+            font-size: 11px;
+            background: rgba(26, 115, 232, 0.12);
+            color: #1a73e8;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            max-width: 130px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
 
-        /* Вкладки / Категории */
+        /* ВКЛАДКИ КАТЕГОРИЙ */
         .categories-nav {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             z-index: 1;
             flex-wrap: wrap;
         }
 
         .category-tab {
-            padding: 6px 14px;
-            border-radius: 20px;
+            padding: 6px 15px;
+            border-radius: 18px;
             border: none;
             background: rgba(255, 255, 255, 0.22);
             color: #ffffff;
@@ -314,7 +314,7 @@
             font-weight: 600;
             cursor: pointer;
             backdrop-filter: blur(8px);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
             transition: all 0.2s ease;
             text-shadow: 0 1px 2px rgba(0,0,0,0.3);
         }
@@ -328,7 +328,7 @@
             background: #ffffff;
             color: #1a73e8;
             text-shadow: none;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
         }
 
         body.dark-theme .category-tab.active {
@@ -336,7 +336,7 @@
             color: #ffffff;
         }
 
-        /* Сетка карточек */
+        /* СЕТКА КАРТОЧЕК */
         .cards-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(95px, 105px));
@@ -345,13 +345,13 @@
             max-width: 900px;
             width: 100%;
             z-index: 1; 
-            padding: 6px 0;
+            padding: 4px 0;
             transition: max-width 0.25s ease;
         }
 
         .service-card {
             background-color: var(--card-bg);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 8px 4px;
             text-decoration: none;
             color: var(--card-text);
@@ -364,7 +364,7 @@
             width: 100%;
             height: 84px;
             position: relative;
-            border-left: 3px solid var(--brand-color, #1a73e8);
+            border-left: 3.5px solid var(--brand-color, #1a73e8);
             text-align: center;
             cursor: grab;
             user-select: none;
@@ -373,10 +373,9 @@
         .service-card:active { cursor: grabbing; }
         .service-card.dragging { opacity: 0.35; transform: scale(0.92); }
         .service-card.drag-over { border: 2px dashed #1a73e8 !important; }
-        .service-card.removing { transform: scale(0.7) !important; opacity: 0 !important; }
 
         .service-card:hover {
-            box-shadow: 0 8px 16px rgba(0,0,0,0.14), 0 3px 6px var(--brand-color);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.14), 0 3px 6px var(--brand-color);
             transform: translateY(-3px);
             background-color: var(--container-bg);
         }
@@ -401,7 +400,6 @@
             pointer-events: none;
         }
 
-        /* Кнопки управления на карточке */
         .card-actions-bar {
             position: absolute;
             top: 2px;
@@ -429,14 +427,14 @@
         .action-mini-btn.delete:hover { color: #d93025; background: #fce8e6; }
 
         .add-card-btn {
-            border-left: 3px dashed #1a73e8;
+            border-left: 3.5px dashed #1a73e8;
             background: var(--card-bg);
             cursor: pointer;
         }
 
         .cards-container.list-mode {
             grid-template-columns: repeat(2, 1fr);
-            max-width: 740px;
+            max-width: 720px;
             gap: 10px 14px;
         }
         .cards-container.list-mode .service-card {
@@ -450,7 +448,7 @@
         .cards-container.list-mode .service-title { font-size: 13.5px; max-width: 75%; }
         .cards-container.list-mode .card-actions-bar { top: 50%; right: 8px; transform: translateY(-50%); }
 
-        /* Модальные окна */
+        /* МОДАЛЬНЫЕ ОКНА */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -539,83 +537,76 @@
         }
 
         @media (max-width: 600px) {
-            .weather-badge {
-                position: static;
-                transform: none;
-                margin-top: 10px;
-            }
-            .header-widget-wrap {
-                flex-direction: column;
-            }
+            .clock-time { font-size: 64px; }
+            .header-sub-row { flex-direction: column; gap: 6px; }
+            .search-container { max-width: 100%; }
         }
     </style>
 </head>
 <body>
 
+    <!-- 1. Центрированный блок часов и погоды -->
     <div class="header-widget-wrap">
-        <div class="clock-container">
-            <div id="clockTime" class="clock-time">00:00</div>
+        <div id="clockTime" class="clock-time">00:00</div>
+        <div class="header-sub-row">
             <div id="clockDate" class="clock-date">Понедельник, 1 января</div>
-        </div>
-        
-        <!-- Виджет погоды -->
-        <div id="weatherBadge" class="weather-badge" onclick="fetchWeather(true)" title="Нажмите для обновления">
-            <span id="weatherIcon" class="material-symbols-outlined weather-icon">wb_sunny</span>
-            <div>
-                <div id="weatherTemp" class="weather-temp">+20°C</div>
-                <div id="weatherDesc" class="weather-desc">Загрузка...</div>
+            <div id="weatherPill" class="weather-pill" onclick="fetchWeather(true)" title="Нажмите для обновления">
+                <span id="weatherIcon" class="material-symbols-outlined">wb_sunny</span>
+                <span id="weatherTemp">--°C</span>
+                <span id="weatherDesc" style="opacity: 0.85;">Облачно</span>
             </div>
         </div>
     </div>
 
-    <!-- Поисковая панель -->
-    <div class="search-wrapper">
-        <div class="search-container">
-            <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
-                <button type="button" id="aiToggleBtn" class="ai-toggle-btn" title="Переключить: Режим ИИ Google" onclick="toggleAIMode()">
-                    <span class="material-symbols-outlined">auto_awesome</span>
+    <!-- 2. Симметричная поисковая строка со встроенными кнопками -->
+    <div class="search-container">
+        <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
+            <button type="button" id="aiToggleBtn" class="search-inner-btn ai-btn" title="Режим ИИ Google" onclick="toggleAIMode()">
+                <span class="material-symbols-outlined">auto_awesome</span>
+            </button>
+            
+            <input type="text" name="q" id="searchInput" class="search-input" placeholder="Поиск в Google..." autofocus autocomplete="off" required>
+            
+            <input type="hidden" name="udm" id="udmParam" value="50" disabled>
+            <input type="hidden" name="aep" id="aepParam" value="1" disabled>
+            <input type="hidden" name="ntc" id="ntcParam" value="1" disabled>
+
+            <button type="submit" class="search-inner-btn" title="Искать">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+
+            <div class="search-divider"></div>
+
+            <div class="search-actions-group">
+                <button type="button" class="search-inner-btn" title="Настройки оформления и календаря" onclick="openSettingsModal()">
+                    <span class="material-symbols-outlined">palette</span>
                 </button>
-                <input type="text" name="q" id="searchInput" class="search-input" placeholder="Поиск в Google..." autofocus autocomplete="off" required>
-                
-                <input type="hidden" name="udm" id="udmParam" value="50" disabled>
-                <input type="hidden" name="aep" id="aepParam" value="1" disabled>
-                <input type="hidden" name="ntc" id="ntcParam" value="1" disabled>
-
-                <button type="submit" class="search-btn" title="Искать">
-                    <span class="material-symbols-outlined">search</span>
+                <button type="button" id="editModeToggleBtn" class="search-inner-btn" title="Режим редактирования" onclick="handleEditModeClick()">
+                    <span id="editModeIcon" class="material-symbols-outlined">tune</span>
                 </button>
-            </form>
-        </div>
-
-        <button type="button" id="settingsBtn" class="icon-btn" title="Настройки оформления" onclick="openSettingsModal()">
-            <span class="material-symbols-outlined">palette</span>
-        </button>
-
-        <button type="button" id="editModeToggleBtn" class="icon-btn" title="Режим редактирования" onclick="handleEditModeClick()">
-            <span id="editModeIcon" class="material-symbols-outlined">tune</span>
-        </button>
-
-        <button type="button" id="layoutToggleBtn" class="icon-btn" title="Переключить вид: Сетка / Список" onclick="toggleLayoutMode()">
-            <span id="layoutIcon" class="material-symbols-outlined">view_agenda</span>
-        </button>
+                <button type="button" id="layoutToggleBtn" class="search-inner-btn" title="Переключить вид" onclick="toggleLayoutMode()">
+                    <span id="layoutIcon" class="material-symbols-outlined">view_agenda</span>
+                </button>
+            </div>
+        </form>
     </div>
 
-    <!-- Виджет событий календаря -->
-    <div id="calendarStrip" class="calendar-strip">
+    <!-- 3. Виджет календаря с аккуратным бейджем -->
+    <div id="calendarStrip" class="calendar-strip" onclick="fetchCalendarEvents(true)" title="Нажмите для обновления календаря">
         <span class="material-symbols-outlined">event</span>
-        <span id="calendarEventText" class="cal-event-text">Нет запланированных встреч на сегодня</span>
+        <div id="calendarEventText" class="cal-event-text">Загрузка событий календаря...</div>
     </div>
 
-    <!-- Вкладки категорий -->
+    <!-- 4. Вкладки категорий -->
     <div class="categories-nav" id="categoriesNav">
         <button class="category-tab active" onclick="setCategory('Все')">Все</button>
-        <button class="category-tab" onclick="setCategory('Работа')">Работа</button>
         <button class="category-tab" onclick="setCategory('Личное')">Личное</button>
-        <button class="category-tab" onclick="setCategory('Медиа')">Медиа</button>
-        <button class="category-tab" onclick="setCategory('Разработка')">Разработка</button>
+        <button class="category-tab" onclick="setCategory('Работа')">Работа</button>
+        <button class="category-tab" onclick="setCategory('Развлечения')">Развлечения</button>
+        <button class="category-tab" onclick="setCategory('Другое')">Другое</button>
     </div>
 
-    <!-- Контейнер карточек -->
+    <!-- 5. Контейнер кубиков -->
     <div id="cardsContainer" class="cards-container"></div>
 
     <div id="bgLayer"></div>
@@ -637,12 +628,19 @@
         </div>
     </div>
 
-    <!-- Модальное окно Настроек фона и темы -->
+    <!-- Модальное окно Настроек -->
     <div id="settingsModalOverlay" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-title">
-                <span class="material-symbols-outlined">tune</span>
+                <span class="material-symbols-outlined">settings</span>
                 Настройки страницы
+            </div>
+
+            <div class="form-group">
+                <label>Источник Календаря Google</label>
+                <select id="calendarSelect" class="form-control">
+                    <option value="all">Все мои календари</option>
+                </select>
             </div>
             
             <div class="setting-row">
@@ -691,10 +689,10 @@
             <div class="form-group">
                 <label for="siteCategory">Категория</label>
                 <select id="siteCategory" class="form-control">
-                    <option value="Работа">Работа</option>
                     <option value="Личное">Личное</option>
-                    <option value="Медиа">Медиа</option>
-                    <option value="Разработка">Разработка</option>
+                    <option value="Работа">Работа</option>
+                    <option value="Развлечения">Развлечения</option>
+                    <option value="Другое">Другое</option>
                 </select>
             </div>
 
@@ -792,7 +790,7 @@
                 return (item.category || 'Личное') === currentCategory;
             });
 
-            filteredServices.forEach((item, filteredIdx) => {
+            filteredServices.forEach((item) => {
                 const realIndex = currentServices.indexOf(item);
                 const card = document.createElement('a');
                 card.href = item.url;
@@ -1056,13 +1054,31 @@
             });
         }
 
-        // Модальное окно настроек оформления
-        function openSettingsModal() {
+        // Настройки
+        async function openSettingsModal() {
             document.getElementById('settingsModalOverlay').classList.add('active');
             document.getElementById('themeSelect').value = localStorage.getItem('homepage_theme') || 'light';
             document.getElementById('blurRange').value = localStorage.getItem('homepage_blur') || 10;
             document.getElementById('blurVal').textContent = localStorage.getItem('homepage_blur') || 10;
             document.getElementById('bgUrlInput').value = localStorage.getItem('homepage_custom_bg') || '';
+
+            const calSelect = document.getElementById('calendarSelect');
+            const savedCal = localStorage.getItem('homepage_selected_calendar') || 'all';
+            
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=get_calendar_list&t=${Date.now()}`);
+                const list = await res.json();
+                if (Array.isArray(list) && list.length > 0) {
+                    calSelect.innerHTML = '<option value="all">Все мои календари</option>';
+                    list.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.id;
+                        opt.textContent = `${c.name} ${c.isPrimary ? '(Основной)' : ''}`;
+                        if (c.id === savedCal) opt.selected = true;
+                        calSelect.appendChild(opt);
+                    });
+                }
+            } catch (e) {}
         }
 
         function closeSettingsModal() {
@@ -1086,10 +1102,12 @@
             const theme = document.getElementById('themeSelect').value;
             const blur = document.getElementById('blurRange').value;
             const bgUrl = document.getElementById('bgUrlInput').value.trim();
+            const calId = document.getElementById('calendarSelect').value;
 
             localStorage.setItem('homepage_theme', theme);
             localStorage.setItem('homepage_blur', blur);
             localStorage.setItem('homepage_custom_bg', bgUrl);
+            localStorage.setItem('homepage_selected_calendar', calId);
 
             changeTheme(theme);
             changeBlur(blur);
@@ -1101,6 +1119,7 @@
             }
 
             closeSettingsModal();
+            fetchCalendarEvents();
         }
 
         function loadSavedSettings() {
@@ -1116,73 +1135,109 @@
             }
         }
 
-        // Погода (Open-Meteo API)
+        // Погода
         async function fetchWeather(manual = false) {
             const descElem = document.getElementById('weatherDesc');
-            const tempElem = document.getElementById('weatherTemp');
-            const iconElem = document.getElementById('weatherIcon');
-
             if (manual) descElem.textContent = 'Обновление...';
 
             try {
-                navigator.geolocation.getCurrentPosition(async (pos) => {
-                    const lat = pos.coords.latitude;
-                    const lon = pos.coords.longitude;
-                    await updateWeatherFromCoords(lat, lon);
-                }, async () => {
-                    // Fallback координаты по умолчанию (например, Рига: 56.9496, 24.1052)
-                    await updateWeatherFromCoords(56.9496, 24.1052);
-                });
-            } catch (e) {
-                descElem.textContent = 'Нет данных';
+                const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
+                const ipData = await ipRes.json();
+                if (ipData.latitude && ipData.longitude) {
+                    await updateWeatherFromCoords(ipData.latitude, ipData.longitude);
+                    return;
+                }
+            } catch (e) {}
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                        await updateWeatherFromCoords(pos.coords.latitude, pos.coords.longitude);
+                    },
+                    async () => {
+                        await updateWeatherFromCoords(56.9496, 24.1052);
+                    },
+                    { timeout: 3000 }
+                );
+            } else {
+                await updateWeatherFromCoords(56.9496, 24.1052);
             }
         }
 
         async function updateWeatherFromCoords(lat, lon) {
+            const tempElem = document.getElementById('weatherTemp');
+            const descElem = document.getElementById('weatherDesc');
+            const iconElem = document.getElementById('weatherIcon');
+
             try {
                 const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
                 const data = await res.json();
+                
+                if (!data.current_weather) {
+                    descElem.textContent = 'Нет данных';
+                    return;
+                }
+
                 const cw = data.current_weather;
-
                 const temp = Math.round(cw.temperature);
-                document.getElementById('weatherTemp').textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
+                tempElem.textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
 
-                // Коды погоды WMO
                 const code = cw.weathercode;
                 let desc = 'Ясно';
                 let icon = 'wb_sunny';
 
-                if (code >= 1 && code <= 3) { desc = 'Переменная облачность'; icon = 'partly_cloudy_day'; }
+                if (code >= 1 && code <= 3) { desc = 'Облачно'; icon = 'partly_cloudy_day'; }
                 else if (code >= 45 && code <= 48) { desc = 'Туман'; icon = 'foggy'; }
                 else if (code >= 51 && code <= 67) { desc = 'Дождь'; icon = 'rainy'; }
                 else if (code >= 71 && code <= 77) { desc = 'Снег'; icon = 'ac_unit'; }
                 else if (code >= 80 && code <= 82) { desc = 'Ливень'; icon = 'shower'; }
                 else if (code >= 95) { desc = 'Гроза'; icon = 'thunderstorm'; }
 
-                document.getElementById('weatherDesc').textContent = desc;
-                document.getElementById('weatherIcon').textContent = icon;
+                descElem.textContent = desc;
+                iconElem.textContent = icon;
             } catch (err) {
-                document.getElementById('weatherDesc').textContent = 'Ошибка погоды';
+                descElem.textContent = 'Ошибка';
             }
         }
 
-        // Синхронизация календаря
-        async function fetchCalendarEvents() {
+        // Календарь
+        async function fetchCalendarEvents(manual = false) {
+            const calText = document.getElementById('calendarEventText');
+            if (manual) calText.textContent = 'Синхронизация...';
+
+            const selectedCal = localStorage.getItem('homepage_selected_calendar') || 'all';
+
             try {
-                const res = await fetch(`${SCRIPT_URL}?action=get_calendar&t=${Date.now()}`);
+                const res = await fetch(`${SCRIPT_URL}?action=get_calendar&calendarId=${encodeURIComponent(selectedCal)}&t=${Date.now()}`);
                 const events = await res.json();
-                const calText = document.getElementById('calendarEventText');
+                
                 if (Array.isArray(events) && events.length > 0) {
                     const first = events[0];
-                    const date = new Date(first.start);
-                    const timeStr = first.isAllDay ? 'Весь день' : date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                    calText.textContent = `${timeStr} — ${first.title}`;
+                    const eventDate = new Date(first.start);
+                    const now = new Date();
+
+                    const isToday = eventDate.toDateString() === now.toDateString();
+                    const tomorrow = new Date();
+                    tomorrow.setDate(now.getDate() + 1);
+                    const isTomorrow = eventDate.toDateString() === tomorrow.toDateString();
+
+                    let dateLabel = '';
+                    if (isToday) {
+                        dateLabel = 'Сегодня';
+                    } else if (isTomorrow) {
+                        dateLabel = 'Завтра';
+                    } else {
+                        dateLabel = eventDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                    }
+
+                    const timeStr = first.isAllDay ? 'Весь день' : eventDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    calText.innerHTML = `<span class="cal-badge" title="${first.calName}">${first.calName}</span> <span><b>${dateLabel}, ${timeStr}</b> — ${first.title}</span>`;
                 } else {
-                    calText.textContent = 'Нет запланированных встреч на сегодня';
+                    calText.textContent = 'Нет запланированных событий на ближайшую неделю';
                 }
             } catch (e) {
-                // Если календарь не подключен
-                document.getElementById('calendarEventText').textContent = 'Событий нет';
+                calText.textContent = 'Событий нет';
             }
         }
 
@@ -1247,14 +1302,13 @@
             applyLayout(newMode);
         }
 
-        // Закрытие модалок по клику вне контента
         window.onclick = function(e) {
             if (e.target.classList.contains('modal-overlay')) {
                 e.target.classList.remove('active');
             }
         };
 
-        // Инициализация
+        // Запуск
         loadSavedSettings();
         updateClock();
         setInterval(updateClock, 1000);
