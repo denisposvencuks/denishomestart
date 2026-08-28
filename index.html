@@ -11,7 +11,7 @@
     <style>
         :root {
             --bg-blur: 10px;
-            --bg-overlay-opacity: 0.25;
+            --bg-overlay-opacity: 0;
             --card-bg: rgba(255, 255, 255, 0.94);
             --card-text: #3c4043;
             --container-bg: #ffffff;
@@ -37,7 +37,7 @@
             --icon-grid-bg: #202124;
             --icon-opt-bg: #35373a;
             --icon-opt-hover: #484a4d;
-            --bg-overlay-opacity: 0.55;
+            --bg-overlay-opacity: 0;
         }
 
         * {
@@ -71,13 +71,7 @@
         }
 
         body::after {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: rgba(0, 0, 0, var(--bg-overlay-opacity)); 
-            background-image: linear-gradient(to top, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)); 
-            z-index: -1;
-            pointer-events: none; 
+            display: none;
         }
 
         /* БЛОК ЧАСОВ И ПОГОДЫ */
@@ -512,7 +506,7 @@
             border-color: #1a73e8;
         }
 
-        /* Исправление контрастности select и option */
+        /* Контрастность select и option */
         select.form-control {
             cursor: pointer;
             color-scheme: light dark;
