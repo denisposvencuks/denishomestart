@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моя Стартовая Страница</title>
+    <title>Sākumlapa / Стартовая</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
@@ -605,10 +605,10 @@
         <div id="clockTime" class="clock-time">00:00</div>
         <div class="header-sub-row">
             <div id="clockDate" class="clock-date">Понедельник, 1 января</div>
-            <div id="weatherPill" class="weather-pill" onclick="fetchWeather(true)" title="Нажмите для обновления">
+            <div id="weatherPill" class="weather-pill" onclick="fetchWeather(true)">
                 <span id="weatherIcon" class="material-symbols-outlined">wb_sunny</span>
                 <span id="weatherTemp">--°C</span>
-                <span id="weatherDesc" style="opacity: 0.85;">Облачно</span>
+                <span id="weatherDesc" style="opacity: 0.85;">...</span>
             </div>
         </div>
     </div>
@@ -616,30 +616,30 @@
     <!-- 2. Поисковая строка -->
     <div class="search-container">
         <form id="searchForm" class="search-box" action="https://www.google.com/search" method="GET" target="_blank">
-            <button type="button" id="aiToggleBtn" class="search-inner-btn ai-btn" title="Режим ИИ Google" onclick="toggleAIMode()">
+            <button type="button" id="aiToggleBtn" class="search-inner-btn ai-btn" onclick="toggleAIMode()">
                 <span class="material-symbols-outlined">auto_awesome</span>
             </button>
             
-            <input type="text" name="q" id="searchInput" class="search-input" placeholder="Поиск в Google..." autofocus autocomplete="off" required>
+            <input type="text" name="q" id="searchInput" class="search-input" autofocus autocomplete="off" required>
             
             <input type="hidden" name="udm" id="udmParam" value="50" disabled>
             <input type="hidden" name="aep" id="aepParam" value="1" disabled>
             <input type="hidden" name="ntc" id="ntcParam" value="1" disabled>
 
-            <button type="submit" class="search-inner-btn" title="Искать">
+            <button type="submit" class="search-inner-btn" id="searchSubmitBtn">
                 <span class="material-symbols-outlined">search</span>
             </button>
 
             <div class="search-divider"></div>
 
             <div class="search-actions-group">
-                <button type="button" class="search-inner-btn" title="Настройки оформления и календаря" onclick="openSettingsModal()">
+                <button type="button" class="search-inner-btn" id="settingsBtn" onclick="openSettingsModal()">
                     <span class="material-symbols-outlined">palette</span>
                 </button>
-                <button type="button" id="editModeToggleBtn" class="search-inner-btn" title="Режим редактирования" onclick="handleEditModeClick()">
+                <button type="button" id="editModeToggleBtn" class="search-inner-btn" onclick="handleEditModeClick()">
                     <span id="editModeIcon" class="material-symbols-outlined">tune</span>
                 </button>
-                <button type="button" id="layoutToggleBtn" class="search-inner-btn" title="Переключить вид" onclick="toggleLayoutMode()">
+                <button type="button" id="layoutToggleBtn" class="search-inner-btn" onclick="toggleLayoutMode()">
                     <span id="layoutIcon" class="material-symbols-outlined">view_agenda</span>
                 </button>
             </div>
@@ -647,24 +647,14 @@
     </div>
 
     <!-- 3. Календарь -->
-    <div id="calendarStrip" class="calendar-strip" onclick="fetchCalendarEvents(true)" title="Нажмите для обновления календаря">
+    <div id="calendarStrip" class="calendar-strip" onclick="fetchCalendarEvents(true)">
         <span class="material-symbols-outlined">event</span>
-        <div id="calendarEventText" class="cal-event-text">Загрузка событий календаря...</div>
+        <div id="calendarEventText" class="cal-event-text">...</div>
     </div>
 
     <!-- 4. Категории -->
     <div class="categories-container">
-        <div class="categories-nav" id="categoriesNav">
-            <button class="category-tab" onclick="setCategory('Все')">Все</button>
-            <button class="category-tab" onclick="setCategory('Личное')">Личное</button>
-            <button class="category-tab" onclick="setCategory('Работа')">Работа</button>
-            <button class="category-tab" onclick="setCategory('Документы')">Документы</button>
-            <button class="category-tab" onclick="setCategory('Аудио')">Аудио</button>
-            <button class="category-tab" onclick="setCategory('Видео')">Видео</button>
-            <button class="category-tab" onclick="setCategory('Развлечения')">Развлечения</button>
-            <button class="category-tab" onclick="setCategory('Онлайн')">Онлайн</button>
-            <button class="category-tab" onclick="setCategory('Другое')">Другое</button>
-        </div>
+        <div class="categories-nav" id="categoriesNav"></div>
     </div>
 
     <!-- 5. Кубики -->
@@ -677,14 +667,14 @@
         <div class="modal-content" style="max-width: 320px; text-align: center;">
             <div class="modal-title" style="justify-content: center;">
                 <span class="material-symbols-outlined">lock</span>
-                Введите код доступа
+                <span id="pinModalTitle">Введите код доступа</span>
             </div>
             <div class="form-group">
-                <input type="password" id="pinInput" class="form-control" placeholder="ПИН-код" autocomplete="off" style="text-align: center; font-size: 18px; letter-spacing: 4px;">
+                <input type="password" id="pinInput" class="form-control" placeholder="****" autocomplete="off" style="text-align: center; font-size: 18px; letter-spacing: 4px;">
             </div>
             <div class="modal-actions" style="justify-content: center;">
-                <button type="button" class="modal-btn cancel" onclick="closePinModal()">Отмена</button>
-                <button type="button" class="modal-btn save" onclick="verifyPin()">Войти</button>
+                <button type="button" class="modal-btn cancel" id="pinCancelBtn" onclick="closePinModal()">Отмена</button>
+                <button type="button" class="modal-btn save" id="pinSubmitBtn" onclick="verifyPin()">Войти</button>
             </div>
         </div>
     </div>
@@ -694,37 +684,46 @@
         <div class="modal-content">
             <div class="modal-title">
                 <span class="material-symbols-outlined">settings</span>
-                Настройки страницы
+                <span id="settingsModalTitle">Настройки страницы</span>
+            </div>
+
+            <!-- ВЫБОР ЯЗЫКА -->
+            <div class="setting-row">
+                <label id="lblLanguage">Язык интерфейса / Valoda</label>
+                <select id="langSelect" class="form-control" style="width: 160px;" onchange="changeLanguage(this.value)">
+                    <option value="ru">Русский</option>
+                    <option value="lv">Latviešu</option>
+                </select>
             </div>
 
             <div class="form-group">
-                <label>Источник Календаря Google</label>
+                <label id="lblCalSource">Источник Календаря Google</label>
                 <select id="calendarSelect" class="form-control">
                     <option value="all">Все мои календари</option>
                 </select>
             </div>
             
             <div class="setting-row">
-                <label>Тема оформления</label>
+                <label id="lblTheme">Тема оформления</label>
                 <select id="themeSelect" class="form-control" style="width: 160px;" onchange="changeTheme(this.value)">
-                    <option value="light">Светлая</option>
-                    <option value="dark">Тёмная</option>
+                    <option value="light" id="optLight">Светлая</option>
+                    <option value="dark" id="optDark">Тёмная</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>Размытие фона (Blur): <span id="blurVal">10</span>px</label>
+                <label id="lblBlur">Размытие фона (Blur): <span id="blurVal">10</span>px</label>
                 <input type="range" id="blurRange" min="0" max="30" value="10" style="width: 100%;" oninput="changeBlur(this.value)">
             </div>
 
             <div class="form-group">
-                <label>URL фонового изображения</label>
-                <input type="url" id="bgUrlInput" class="form-control" placeholder="https://... (или оставьте стандартный)">
+                <label id="lblBgUrl">URL фонового изображения</label>
+                <input type="url" id="bgUrlInput" class="form-control">
             </div>
 
             <div class="modal-actions">
-                <button type="button" class="modal-btn cancel" onclick="closeSettingsModal()">Закрыть</button>
-                <button type="button" class="modal-btn save" onclick="saveSettings()">Применить</button>
+                <button type="button" class="modal-btn cancel" id="settingsCloseBtn" onclick="closeSettingsModal()">Закрыть</button>
+                <button type="button" class="modal-btn save" id="settingsSaveBtn" onclick="saveSettings()">Применить</button>
             </div>
         </div>
     </div>
@@ -738,31 +737,22 @@
             </div>
             
             <div class="form-group">
-                <label for="siteTitle">Название</label>
-                <input type="text" id="siteTitle" class="form-control" placeholder="Например: GitHub" autocomplete="off">
+                <label for="siteTitle" id="lblSiteTitle">Название</label>
+                <input type="text" id="siteTitle" class="form-control" placeholder="GitHub" autocomplete="off">
             </div>
 
             <div class="form-group">
-                <label for="siteUrl">URL Ссылка</label>
+                <label for="siteUrl" id="lblSiteUrl">URL Ссылка</label>
                 <input type="url" id="siteUrl" class="form-control" placeholder="https://..." autocomplete="off">
             </div>
 
             <div class="form-group">
-                <label for="siteCategory">Категория</label>
-                <select id="siteCategory" class="form-control">
-                    <option value="Личное">Личное</option>
-                    <option value="Работа">Работа</option>
-                    <option value="Документы">Документы</option>
-                    <option value="Аудио">Аудио</option>
-                    <option value="Видео">Видео</option>
-                    <option value="Развлечения">Развлечения</option>
-                    <option value="Онлайн">Онлайн</option>
-                    <option value="Другое">Другое</option>
-                </select>
+                <label for="siteCategory" id="lblSiteCategory">Категория</label>
+                <select id="siteCategory" class="form-control"></select>
             </div>
 
             <div class="form-group">
-                <label>Цвет бренда</label>
+                <label id="lblSiteColor">Цвет бренда</label>
                 <div class="color-row">
                     <input type="color" id="siteColor" class="color-picker" value="#1a73e8">
                     <span id="siteColorHex" style="font-size: 13px; color: var(--text-sub); font-weight: 500;">#1a73e8</span>
@@ -770,13 +760,13 @@
             </div>
 
             <div class="form-group">
-                <label>Выберите иконку</label>
+                <label id="lblSiteIcon">Выберите иконку</label>
                 <div id="iconsGrid" class="icons-picker-grid"></div>
             </div>
 
             <div class="modal-actions">
-                <button type="button" class="modal-btn cancel" onclick="closeServiceModal()">Отмена</button>
-                <button type="button" class="modal-btn save" onclick="saveServiceModal()">Сохранить</button>
+                <button type="button" class="modal-btn cancel" id="serviceCancelBtn" onclick="closeServiceModal()">Отмена</button>
+                <button type="button" class="modal-btn save" id="serviceSaveBtn" onclick="saveServiceModal()">Сохранить</button>
             </div>
         </div>
     </div>
@@ -784,6 +774,143 @@
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec';
         const ACCESS_PIN = '1234';
+
+        const CATEGORY_KEYS = ['Все', 'Личное', 'Работа', 'Документы', 'Аудио', 'Видео', 'Развлечения', 'Онлайн', 'Другое'];
+
+        const I18N = {
+            ru: {
+                searchPlaceholder: 'Поиск в Google...',
+                searchPlaceholderAI: 'Поиск в Режиме ИИ Google...',
+                searchBtn: 'Искать',
+                aiBtn: 'Режим ИИ Google',
+                settingsBtn: 'Настройки оформления и календаря',
+                editBtn: 'Режим редактирования',
+                layoutBtn: 'Переключить вид',
+                weatherUpdating: 'Обновление...',
+                weatherNoData: 'Нет данных',
+                weatherErr: 'Ошибка',
+                weatherClear: 'Ясно',
+                weatherCloudy: 'Облачно',
+                weatherFog: 'Туман',
+                weatherRain: 'Дождь',
+                weatherSnow: 'Снег',
+                weatherShower: 'Ливень',
+                weatherThunder: 'Гроза',
+                calUpdating: 'Синхронизация...',
+                calEmpty: 'Нет запланированных событий на ближайшую неделю',
+                calNone: 'Событий нет',
+                calPrimary: '(Основной)',
+                calAll: 'Все мои календари',
+                calToday: 'Сегодня',
+                calTomorrow: 'Завтра',
+                calAllDay: 'Весь день',
+                addBtnText: 'Добавить',
+                editTooltip: 'Редактировать',
+                deleteTooltip: 'Удалить',
+                pinTitle: 'Введите код доступа',
+                pinCancel: 'Отмена',
+                pinSubmit: 'Войти',
+                pinWrong: 'Неверный код доступа!',
+                settingsTitle: 'Настройки страницы',
+                lblLanguage: 'Язык интерфейса',
+                lblCalSource: 'Источник Календаря Google',
+                lblTheme: 'Тема оформления',
+                optLight: 'Светлая',
+                optDark: 'Тёмная',
+                lblBlur: 'Размытие фона (Blur): ',
+                lblBgUrl: 'URL фонового изображения',
+                bgUrlPlaceholder: 'https://... (или оставьте стандартный)',
+                settingsClose: 'Закрыть',
+                settingsSave: 'Применить',
+                modalAddTitle: 'Добавить сервис',
+                modalEditTitle: 'Редактировать сервис',
+                lblSiteTitle: 'Название',
+                lblSiteUrl: 'URL Ссылка',
+                lblSiteCategory: 'Категория',
+                lblSiteColor: 'Цвет бренда',
+                lblSiteIcon: 'Выберите иконку',
+                serviceCancel: 'Отмена',
+                serviceSave: 'Сохранить',
+                modalAlertEmpty: 'Пожалуйста, заполните название и ссылку.',
+                categories: {
+                    'Все': 'Все',
+                    'Личное': 'Личное',
+                    'Работа': 'Работа',
+                    'Документы': 'Документы',
+                    'Аудио': 'Аудио',
+                    'Видео': 'Видео',
+                    'Развлечения': 'Развлечения',
+                    'Онлайн': 'Онлайн',
+                    'Другое': 'Другое'
+                }
+            },
+            lv: {
+                searchPlaceholder: 'Meklēt Google...',
+                searchPlaceholderAI: 'Meklēt Google AI režīmā...',
+                searchBtn: 'Meklēt',
+                aiBtn: 'Google AI režīms',
+                settingsBtn: 'Dizaina un kalendāra iestatījumi',
+                editBtn: 'Rediģēšanas režīms',
+                layoutBtn: 'Pārslēgt skatu',
+                weatherUpdating: 'Atjaunina...',
+                weatherNoData: 'Nav datu',
+                weatherErr: 'Kļūda',
+                weatherClear: 'Skaidrs',
+                weatherCloudy: 'Mākoņains',
+                weatherFog: 'Migla',
+                weatherRain: 'Lietus',
+                weatherSnow: 'Sniegs',
+                weatherShower: 'Stiprs lietus',
+                weatherThunder: 'Pērkona negaiss',
+                calUpdating: 'Sinhronizē...',
+                calEmpty: 'Tuvākajā nedēļā nav plānotu notikumu',
+                calNone: 'Notikumu nav',
+                calPrimary: '(Galvenais)',
+                calAll: 'Visi mani kalendāri',
+                calToday: 'Šodien',
+                calTomorrow: 'Rīt',
+                calAllDay: 'Visu dienu',
+                addBtnText: 'Pievienot',
+                editTooltip: 'Rediģēt',
+                deleteTooltip: 'Dzēst',
+                pinTitle: 'Ievadiet piekļuves kodu',
+                pinCancel: 'Atcelt',
+                pinSubmit: 'Ienākt',
+                pinWrong: 'Nepareizs PIN kods!',
+                settingsTitle: 'Lapas iestatījumi',
+                lblLanguage: 'Saskarnes valoda',
+                lblCalSource: 'Google kalendāra avots',
+                lblTheme: 'Noformējuma motīvs',
+                optLight: 'Gaišs',
+                optDark: 'Tumšs',
+                lblBlur: 'Fona izplūdums (Blur): ',
+                lblBgUrl: 'Fona attēla URL',
+                bgUrlPlaceholder: 'https://... (vai atstājiet noklusējumu)',
+                settingsClose: 'Aizvērt',
+                settingsSave: 'Lietot',
+                modalAddTitle: 'Pievienot servisu',
+                modalEditTitle: 'Rediģēt servisu',
+                lblSiteTitle: 'Nosaukums',
+                lblSiteUrl: 'URL saite',
+                lblSiteCategory: 'Kategorija',
+                lblSiteColor: 'Zīmola krāsa',
+                lblSiteIcon: 'Izvēlieties ikonu',
+                serviceCancel: 'Atcelt',
+                serviceSave: 'Saglabāt',
+                modalAlertEmpty: 'Lūdzu, aizpildiet nosaukumu un saiti.',
+                categories: {
+                    'Все': 'Visi',
+                    'Личное': 'Personīgi',
+                    'Работа': 'Darbs',
+                    'Документы': 'Dokumenti',
+                    'Аудио': 'Audio',
+                    'Видео': 'Video',
+                    'Развлечения': 'Izklaide',
+                    'Онлайн': 'Tiešsaiste',
+                    'Другое': 'Cits'
+                }
+            }
+        };
 
         const AVAILABLE_ICONS = [
             'mail', 'calendar_month', 'task_alt', 'lightbulb', 'cloud', 'web',
@@ -800,6 +927,7 @@
             'phone_iphone', 'watch', 'laptop', 'tv', 'speaker', 'payments', 'receipt_long'
         ];
 
+        let currentLang = localStorage.getItem('homepage_lang') || 'ru';
         let isEditMode = false;
         let selectedIcon = 'link';
         let currentServices = [];
@@ -807,6 +935,91 @@
         let editingIndex = null;
         let draggedIndex = null;
         let isDragging = false;
+        let isAIMode = false;
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) ? I18N[currentLang][key] : (I18N['ru'][key] || key);
+        }
+
+        function getCategoryLabel(key) {
+            return (I18N[currentLang]?.categories && I18N[currentLang].categories[key]) 
+                ? I18N[currentLang].categories[key] 
+                : key;
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('homepage_lang', lang);
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+            const input = document.getElementById('searchInput');
+            input.placeholder = isAIMode ? t('searchPlaceholderAI') : t('searchPlaceholder');
+            
+            document.getElementById('searchSubmitBtn').title = t('searchBtn');
+            document.getElementById('aiToggleBtn').title = t('aiBtn');
+            document.getElementById('settingsBtn').title = t('settingsBtn');
+            document.getElementById('editModeToggleBtn').title = t('editBtn');
+            document.getElementById('layoutToggleBtn').title = t('layoutBtn');
+
+            document.getElementById('pinModalTitle').textContent = t('pinTitle');
+            document.getElementById('pinCancelBtn').textContent = t('pinCancel');
+            document.getElementById('pinSubmitBtn').textContent = t('pinSubmit');
+
+            document.getElementById('settingsModalTitle').textContent = t('settingsTitle');
+            document.getElementById('lblLanguage').textContent = t('lblLanguage');
+            document.getElementById('lblCalSource').textContent = t('lblCalSource');
+            document.getElementById('lblTheme').textContent = t('lblTheme');
+            document.getElementById('optLight').textContent = t('optLight');
+            document.getElementById('optDark').textContent = t('optDark');
+            document.getElementById('lblBlur').innerHTML = `${t('lblBlur')}<span id="blurVal">${localStorage.getItem('homepage_blur') || 10}</span>px`;
+            document.getElementById('lblBgUrl').textContent = t('lblBgUrl');
+            document.getElementById('bgUrlInput').placeholder = t('bgUrlPlaceholder');
+            document.getElementById('settingsCloseBtn').textContent = t('settingsClose');
+            document.getElementById('settingsSaveBtn').textContent = t('settingsSave');
+
+            document.getElementById('lblSiteTitle').textContent = t('lblSiteTitle');
+            document.getElementById('lblSiteUrl').textContent = t('lblSiteUrl');
+            document.getElementById('lblSiteCategory').textContent = t('lblSiteCategory');
+            document.getElementById('lblSiteColor').textContent = t('lblSiteColor');
+            document.getElementById('lblSiteIcon').textContent = t('lblSiteIcon');
+            document.getElementById('serviceCancelBtn').textContent = t('serviceCancel');
+            document.getElementById('serviceSaveBtn').textContent = t('serviceSave');
+
+            renderCategoryTabs();
+            populateCategorySelect();
+            updateClock();
+            fetchWeather();
+            fetchCalendarEvents();
+            renderCards();
+        }
+
+        function renderCategoryTabs() {
+            const nav = document.getElementById('categoriesNav');
+            nav.innerHTML = '';
+            CATEGORY_KEYS.forEach(key => {
+                const btn = document.createElement('button');
+                btn.className = `category-tab ${key === currentCategory ? 'active' : ''}`;
+                btn.textContent = getCategoryLabel(key);
+                btn.onclick = () => setCategory(key);
+                nav.appendChild(btn);
+            });
+        }
+
+        function populateCategorySelect() {
+            const select = document.getElementById('siteCategory');
+            const prevVal = select.value || 'Личное';
+            select.innerHTML = '';
+            CATEGORY_KEYS.filter(k => k !== 'Все').forEach(key => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = getCategoryLabel(key);
+                select.appendChild(opt);
+            });
+            select.value = prevVal;
+        }
 
         function sendToGoogleScript(params) {
             const query = new URLSearchParams(params).toString();
@@ -834,16 +1047,14 @@
                     renderCards();
                 }
             } catch (err) {
-                console.warn('Фоновое обновление сервисов пропущено:', err);
+                console.warn('Sync failed:', err);
             }
         }
 
-        function setCategory(cat) {
-            currentCategory = cat;
-            localStorage.setItem('homepage_selected_category', cat);
-            document.querySelectorAll('.category-tab').forEach(tab => {
-                tab.classList.toggle('active', tab.textContent.trim() === cat);
-            });
+        function setCategory(catKey) {
+            currentCategory = catKey;
+            localStorage.setItem('homepage_selected_category', catKey);
+            renderCategoryTabs();
             renderCards();
         }
 
@@ -916,10 +1127,10 @@
 
                 card.innerHTML = `
                     <div class="card-actions-bar">
-                        <button type="button" class="action-mini-btn edit" title="Редактировать" onclick="openEditServiceModal(event, ${realIndex})">
+                        <button type="button" class="action-mini-btn edit" title="${t('editTooltip')}" onclick="openEditServiceModal(event, ${realIndex})">
                             <span class="material-symbols-outlined">edit</span>
                         </button>
-                        <button type="button" class="action-mini-btn delete" title="Удалить" onclick="deleteService(event, ${realIndex})">
+                        <button type="button" class="action-mini-btn delete" title="${t('deleteTooltip')}" onclick="deleteService(event, ${realIndex})">
                             <span class="material-symbols-outlined">close</span>
                         </button>
                     </div>
@@ -936,7 +1147,7 @@
                 addCard.onclick = openAddServiceModal;
                 addCard.innerHTML = `
                     <span class="material-symbols-outlined">add_circle</span>
-                    <span class="service-title">Добавить</span>
+                    <span class="service-title">${t('addBtnText')}</span>
                 `;
                 container.appendChild(addCard);
             }
@@ -974,7 +1185,7 @@
                 document.getElementById('editModeIcon').textContent = 'check';
                 renderCards();
             } else {
-                alert('Неверный код доступа!');
+                alert(t('pinWrong'));
                 document.getElementById('pinInput').value = '';
                 document.getElementById('pinInput').focus();
             }
@@ -1002,10 +1213,11 @@
 
         function openAddServiceModal() {
             editingIndex = null;
-            document.getElementById('modalHeaderText').textContent = 'Добавить сервис';
+            document.getElementById('modalHeaderText').textContent = t('modalAddTitle');
             document.getElementById('modalHeaderIcon').textContent = 'add_link';
             document.getElementById('siteTitle').value = '';
             document.getElementById('siteUrl').value = '';
+            populateCategorySelect();
             document.getElementById('siteCategory').value = currentCategory === 'Все' ? 'Личное' : currentCategory;
             document.getElementById('siteColor').value = '#1a73e8';
             document.getElementById('siteColorHex').textContent = '#1a73e8';
@@ -1021,10 +1233,11 @@
             editingIndex = index;
             const item = currentServices[index];
 
-            document.getElementById('modalHeaderText').textContent = 'Редактировать сервис';
+            document.getElementById('modalHeaderText').textContent = t('modalEditTitle');
             document.getElementById('modalHeaderIcon').textContent = 'edit';
             document.getElementById('siteTitle').value = item.title;
             document.getElementById('siteUrl').value = item.url;
+            populateCategorySelect();
             document.getElementById('siteCategory').value = item.category || 'Личное';
             document.getElementById('siteColor').value = item.color || '#1a73e8';
             document.getElementById('siteColorHex').textContent = item.color || '#1a73e8';
@@ -1050,7 +1263,7 @@
             const color = document.getElementById('siteColor').value;
 
             if (!title || !url) {
-                alert('Пожалуйста, заполните название и ссылку.');
+                alert(t('modalAlertEmpty'));
                 return;
             }
 
@@ -1120,6 +1333,7 @@
 
         async function openSettingsModal() {
             document.getElementById('settingsModalOverlay').classList.add('active');
+            document.getElementById('langSelect').value = currentLang;
             document.getElementById('themeSelect').value = localStorage.getItem('homepage_theme') || 'light';
             document.getElementById('blurRange').value = localStorage.getItem('homepage_blur') || 10;
             document.getElementById('blurVal').textContent = localStorage.getItem('homepage_blur') || 10;
@@ -1132,11 +1346,11 @@
                 const res = await fetch(`${SCRIPT_URL}?action=get_calendar_list&t=${Date.now()}`);
                 const list = await res.json();
                 if (Array.isArray(list) && list.length > 0) {
-                    calSelect.innerHTML = '<option value="all">Все мои календари</option>';
+                    calSelect.innerHTML = `<option value="all">${t('calAll')}</option>`;
                     list.forEach(c => {
                         const opt = document.createElement('option');
                         opt.value = c.id;
-                        opt.textContent = `${c.name} ${c.isPrimary ? '(Основной)' : ''}`;
+                        opt.textContent = `${c.name} ${c.isPrimary ? t('calPrimary') : ''}`;
                         if (c.id === savedCal) opt.selected = true;
                         calSelect.appendChild(opt);
                     });
@@ -1162,6 +1376,7 @@
         }
 
         function saveSettings() {
+            const lang = document.getElementById('langSelect').value;
             const theme = document.getElementById('themeSelect').value;
             const blur = document.getElementById('blurRange').value;
             const bgUrl = document.getElementById('bgUrlInput').value.trim();
@@ -1182,7 +1397,7 @@
             }
 
             closeSettingsModal();
-            fetchCalendarEvents();
+            changeLanguage(lang);
         }
 
         function loadSavedSettings() {
@@ -1200,7 +1415,7 @@
 
         async function fetchWeather(manual = false) {
             const descElem = document.getElementById('weatherDesc');
-            if (manual) descElem.textContent = 'Обновление...';
+            if (manual) descElem.textContent = t('weatherUpdating');
 
             try {
                 const ipRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
@@ -1236,7 +1451,7 @@
                 const data = await res.json();
                 
                 if (!data.current_weather) {
-                    descElem.textContent = 'Нет данных';
+                    descElem.textContent = t('weatherNoData');
                     return;
                 }
 
@@ -1245,26 +1460,26 @@
                 tempElem.textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
 
                 const code = cw.weathercode;
-                let desc = 'Ясно';
+                let desc = t('weatherClear');
                 let icon = 'wb_sunny';
 
-                if (code >= 1 && code <= 3) { desc = 'Облачно'; icon = 'partly_cloudy_day'; }
-                else if (code >= 45 && code <= 48) { desc = 'Туман'; icon = 'foggy'; }
-                else if (code >= 51 && code <= 67) { desc = 'Дождь'; icon = 'rainy'; }
-                else if (code >= 71 && code <= 77) { desc = 'Снег'; icon = 'ac_unit'; }
-                else if (code >= 80 && code <= 82) { desc = 'Ливень'; icon = 'shower'; }
-                else if (code >= 95) { desc = 'Гроза'; icon = 'thunderstorm'; }
+                if (code >= 1 && code <= 3) { desc = t('weatherCloudy'); icon = 'partly_cloudy_day'; }
+                else if (code >= 45 && code <= 48) { desc = t('weatherFog'); icon = 'foggy'; }
+                else if (code >= 51 && code <= 67) { desc = t('weatherRain'); icon = 'rainy'; }
+                else if (code >= 71 && code <= 77) { desc = t('weatherSnow'); icon = 'ac_unit'; }
+                else if (code >= 80 && code <= 82) { desc = t('weatherShower'); icon = 'shower'; }
+                else if (code >= 95) { desc = t('weatherThunder'); icon = 'thunderstorm'; }
 
                 descElem.textContent = desc;
                 iconElem.textContent = icon;
             } catch (err) {
-                descElem.textContent = 'Ошибка';
+                descElem.textContent = t('weatherErr');
             }
         }
 
         async function fetchCalendarEvents(manual = false) {
             const calText = document.getElementById('calendarEventText');
-            if (manual) calText.textContent = 'Синхронизация...';
+            if (manual) calText.textContent = t('calUpdating');
 
             const selectedCal = localStorage.getItem('homepage_selected_calendar') || 'all';
 
@@ -1284,21 +1499,21 @@
 
                     let dateLabel = '';
                     if (isToday) {
-                        dateLabel = 'Сегодня';
+                        dateLabel = t('calToday');
                     } else if (isTomorrow) {
-                        dateLabel = 'Завтра';
+                        dateLabel = t('calTomorrow');
                     } else {
-                        dateLabel = eventDate.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+                        dateLabel = eventDate.toLocaleDateString(currentLang === 'lv' ? 'lv-LV' : 'ru-RU', { day: 'numeric', month: 'short' });
                     }
 
-                    const timeStr = first.isAllDay ? 'Весь день' : eventDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    const timeStr = first.isAllDay ? t('calAllDay') : eventDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
                     calText.innerHTML = `<span class="cal-badge" title="${first.calName}">${first.calName}</span> <span><b>${dateLabel}, ${timeStr}</b> — ${first.title}</span>`;
                 } else {
-                    calText.textContent = 'Нет запланированных событий на ближайшую неделю';
+                    calText.textContent = t('calEmpty');
                 }
             } catch (e) {
-                calText.textContent = 'Событий нет';
+                calText.textContent = t('calNone');
             }
         }
 
@@ -1309,10 +1524,9 @@
             document.getElementById('clockTime').textContent = `${hours}:${minutes}`;
 
             const options = { weekday: 'long', day: 'numeric', month: 'long' };
-            document.getElementById('clockDate').textContent = now.toLocaleDateString('ru-RU', options);
+            document.getElementById('clockDate').textContent = now.toLocaleDateString(currentLang === 'lv' ? 'lv-LV' : 'ru-RU', options);
         }
 
-        let isAIMode = false;
         function toggleAIMode() {
             isAIMode = !isAIMode;
             const btn = document.getElementById('aiToggleBtn');
@@ -1326,14 +1540,14 @@
             if (isAIMode) {
                 btn.classList.add('active');
                 searchBox.classList.add('ai-mode');
-                input.placeholder = 'Поиск в Режиме ИИ Google...';
+                input.placeholder = t('searchPlaceholderAI');
                 udmParam.disabled = false;
                 aepParam.disabled = false;
                 ntcParam.disabled = false;
             } else {
                 btn.classList.remove('active');
                 searchBox.classList.remove('ai-mode');
-                input.placeholder = 'Поиск в Google...';
+                input.placeholder = t('searchPlaceholder');
                 udmParam.disabled = true;
                 aepParam.disabled = true;
                 ntcParam.disabled = true;
@@ -1367,16 +1581,13 @@
             }
         };
 
-        // Запуск
+        // Инициализация
         loadSavedSettings();
-        setCategory(currentCategory);
-        updateClock();
+        applyLanguage();
         setInterval(updateClock, 1000);
         const savedLayout = localStorage.getItem('homepage_layout_second') || 'grid';
         applyLayout(savedLayout);
         fetchServices();
-        fetchWeather();
-        fetchCalendarEvents();
     </script>
 </body>
 </html>
