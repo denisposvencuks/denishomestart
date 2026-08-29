@@ -70,10 +70,6 @@
             transition: filter 0.3s ease, background-image 0.4s ease;
         }
 
-        body::after {
-            display: none;
-        }
-
         /* БЛОК ЧАСОВ И ПОГОДЫ */
         .header-widget-wrap {
             display: flex;
@@ -323,6 +319,24 @@
             flex-wrap: wrap;
         }
 
+        .category-tab-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 18px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .category-tab-wrapper.dragging {
+            opacity: 0.35;
+            transform: scale(0.92);
+        }
+
+        .category-tab-wrapper.drag-over {
+            outline: 2px dashed #1a73e8;
+            border-radius: 18px;
+        }
+
         .category-tab {
             padding: 6px 16px;
             border-radius: 18px;
@@ -335,6 +349,20 @@
             transition: all 0.22s cubic-bezier(.25,.8,.25,1);
             text-shadow: none;
             box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.edit-mode .category-tab-wrapper:not(.all-tab-wrap) {
+            cursor: grab;
+        }
+        body.edit-mode .category-tab-wrapper:not(.all-tab-wrap):active {
+            cursor: grabbing;
+        }
+
+        body.edit-mode .category-tab:not(.all-tab) {
+            padding-right: 6px;
         }
 
         .category-tab:hover {
@@ -356,6 +384,81 @@
             background: #1a73e8;
             color: #ffffff !important;
             box-shadow: 0 2px 10px rgba(26, 115, 232, 0.45);
+        }
+
+        /* Кнопки управления категорией */
+        .cat-actions {
+            display: none;
+            align-items: center;
+            gap: 2px;
+            margin-left: 4px;
+        }
+        body.edit-mode .cat-actions {
+            display: inline-flex;
+        }
+
+        .cat-mini-btn {
+            background: rgba(255, 255, 255, 0.6);
+            border: none;
+            color: #5f6368;
+            cursor: pointer;
+            padding: 2px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            transition: all 0.2s;
+        }
+        .category-tab.active .cat-mini-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+        }
+        .cat-mini-btn:hover {
+            transform: scale(1.15);
+        }
+        .cat-mini-btn.edit:hover {
+            color: #1a73e8;
+            background: #ffffff;
+        }
+        .cat-mini-btn.delete:hover {
+            color: #d93025;
+            background: #ffffff;
+        }
+        .cat-mini-btn .material-symbols-outlined {
+            font-size: 12px !important;
+            margin: 0 !important;
+            color: inherit;
+        }
+
+        /* Кнопка + для добавления категории */
+        .category-add-tab-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(26, 115, 232, 0.15);
+            color: #1a73e8;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 4px;
+            transition: all 0.2s;
+        }
+        body.edit-mode .category-add-tab-btn {
+            display: flex;
+        }
+        .category-add-tab-btn:hover {
+            background: #1a73e8;
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+        .category-add-tab-btn .material-symbols-outlined {
+            font-size: 18px;
+            margin: 0;
+            color: inherit;
         }
 
         /* СЕТКА КАРТОЧЕК */
@@ -679,6 +782,24 @@
         </div>
     </div>
 
+    <!-- Модальное окно Добавления / Редактирования Категории -->
+    <div id="categoryModalOverlay" class="modal-overlay">
+        <div class="modal-content" style="max-width: 380px;">
+            <div class="modal-title">
+                <span class="material-symbols-outlined" id="catModalIcon">playlist_add</span>
+                <span id="catModalTitle">Категория</span>
+            </div>
+            <div class="form-group">
+                <label id="lblCatName">Название категории</label>
+                <input type="text" id="categoryNameInput" class="form-control" placeholder="Например: Учёба" autocomplete="off">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn cancel" id="catCancelBtn" onclick="closeCategoryModal()">Отмена</button>
+                <button type="button" class="modal-btn save" id="catSaveBtn" onclick="saveCategoryModal()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Модальное окно Настроек -->
     <div id="settingsModalOverlay" class="modal-overlay">
         <div class="modal-content">
@@ -773,9 +894,9 @@
 
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr8xVVqz_Jeu1epp34tVs0Ley_xk90mCItjiwi5SfjU6HuJtyyinzvdYBeGhFpe_if/exec';
-        const ACCESS_PIN = '1234';
+        const ACCESS_PIN = '2026';
 
-        const CATEGORY_KEYS = ['Все', 'Личное', 'Работа', 'Документы', 'Аудио', 'Видео', 'Развлечения', 'Онлайн', 'Другое'];
+        let remoteCategories = JSON.parse(localStorage.getItem('homepage_remote_categories') || '["Личное", "Работа", "Документы", "Другое"]');
 
         const I18N = {
             ru: {
@@ -832,17 +953,15 @@
                 serviceCancel: 'Отмена',
                 serviceSave: 'Сохранить',
                 modalAlertEmpty: 'Пожалуйста, заполните название и ссылку.',
-                categories: {
-                    'Все': 'Все',
-                    'Личное': 'Личное',
-                    'Работа': 'Работа',
-                    'Документы': 'Документы',
-                    'Аудио': 'Аудио',
-                    'Видео': 'Видео',
-                    'Развлечения': 'Развлечения',
-                    'Онлайн': 'Онлайн',
-                    'Другое': 'Другое'
-                }
+                allTab: 'Все',
+                addCatTooltip: 'Добавить категорию',
+                newCatTitle: 'Новая категория',
+                editCatTitle: 'Редактировать категорию',
+                lblCatName: 'Название категории',
+                catPlaceholder: 'Например: Учёба',
+                catSaveBtn: 'Сохранить',
+                catAddBtn: 'Добавить',
+                catDeleteConfirm: 'Удалить эту категорию?'
             },
             lv: {
                 searchPlaceholder: 'Meklēt Google...',
@@ -898,17 +1017,15 @@
                 serviceCancel: 'Atcelt',
                 serviceSave: 'Saglabāt',
                 modalAlertEmpty: 'Lūdzu, aizpildiet nosaukumu un saiti.',
-                categories: {
-                    'Все': 'Visi',
-                    'Личное': 'Personīgi',
-                    'Работа': 'Darbs',
-                    'Документы': 'Dokumenti',
-                    'Аудио': 'Audio',
-                    'Видео': 'Video',
-                    'Развлечения': 'Izklaide',
-                    'Онлайн': 'Tiešsaiste',
-                    'Другое': 'Cits'
-                }
+                allTab: 'Visi',
+                addCatTooltip: 'Pievienot kategoriju',
+                newCatTitle: 'Jauna kategorija',
+                editCatTitle: 'Rediģēt kategoriju',
+                lblCatName: 'Kategorijas nosaukums',
+                catPlaceholder: 'Piemēram: Mācības',
+                catSaveBtn: 'Saglabāt',
+                catAddBtn: 'Pievienot',
+                catDeleteConfirm: 'Vai tiešām dzēst šo kategoriju?'
             }
         };
 
@@ -933,18 +1050,16 @@
         let currentServices = [];
         let currentCategory = localStorage.getItem('homepage_selected_category') || 'Все';
         let editingIndex = null;
+        let editingCatOldName = null;
         let draggedIndex = null;
         let isDragging = false;
         let isAIMode = false;
 
+        let draggedCatIndex = null;
+        let isCatDragging = false;
+
         function t(key) {
             return (I18N[currentLang] && I18N[currentLang][key]) ? I18N[currentLang][key] : (I18N['ru'][key] || key);
-        }
-
-        function getCategoryLabel(key) {
-            return (I18N[currentLang]?.categories && I18N[currentLang].categories[key]) 
-                ? I18N[currentLang].categories[key] 
-                : key;
         }
 
         function changeLanguage(lang) {
@@ -967,6 +1082,18 @@
             document.getElementById('pinModalTitle').textContent = t('pinTitle');
             document.getElementById('pinCancelBtn').textContent = t('pinCancel');
             document.getElementById('pinSubmitBtn').textContent = t('pinSubmit');
+
+            document.getElementById('lblCatName').textContent = t('lblCatName');
+            document.getElementById('categoryNameInput').placeholder = t('catPlaceholder');
+            document.getElementById('catCancelBtn').textContent = t('pinCancel');
+
+            if (editingCatOldName) {
+                document.getElementById('catModalTitle').textContent = t('editCatTitle');
+                document.getElementById('catSaveBtn').textContent = t('catSaveBtn');
+            } else {
+                document.getElementById('catModalTitle').textContent = t('newCatTitle');
+                document.getElementById('catSaveBtn').textContent = t('catAddBtn');
+            }
 
             document.getElementById('settingsModalTitle').textContent = t('settingsTitle');
             document.getElementById('lblLanguage').textContent = t('lblLanguage');
@@ -996,26 +1123,128 @@
             renderCards();
         }
 
+        async function fetchCategories() {
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=get_categories&t=${Date.now()}`);
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    remoteCategories = data;
+                    localStorage.setItem('homepage_remote_categories', JSON.stringify(data));
+                    renderCategoryTabs();
+                    populateCategorySelect();
+                }
+            } catch (e) {
+                console.warn('Sync categories failed:', e);
+            }
+        }
+
         function renderCategoryTabs() {
             const nav = document.getElementById('categoriesNav');
             nav.innerHTML = '';
-            CATEGORY_KEYS.forEach(key => {
+
+            // Таб 'Все'
+            const allWrap = document.createElement('div');
+            allWrap.className = 'category-tab-wrapper all-tab-wrap';
+
+            const allBtn = document.createElement('button');
+            allBtn.className = `category-tab all-tab ${currentCategory === 'Все' ? 'active' : ''}`;
+            allBtn.textContent = t('allTab');
+            allBtn.onclick = () => setCategory('Все');
+            allWrap.appendChild(allBtn);
+            nav.appendChild(allWrap);
+
+            // Табы из таблицы с поддержкой Drag & Drop
+            remoteCategories.forEach((cat, index) => {
+                const tabWrap = document.createElement('div');
+                tabWrap.className = 'category-tab-wrapper';
+                tabWrap.setAttribute('draggable', isEditMode ? 'true' : 'false');
+
+                tabWrap.addEventListener('dragstart', (e) => {
+                    if (!isEditMode) return;
+                    draggedCatIndex = index;
+                    isCatDragging = true;
+                    tabWrap.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', index);
+                });
+
+                tabWrap.addEventListener('dragend', () => {
+                    tabWrap.classList.remove('dragging');
+                    document.querySelectorAll('.category-tab-wrapper').forEach(el => el.classList.remove('drag-over'));
+                    setTimeout(() => { isCatDragging = false; }, 50);
+                });
+
+                tabWrap.addEventListener('dragover', (e) => {
+                    if (!isEditMode) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    if (draggedCatIndex !== index) tabWrap.classList.add('drag-over');
+                });
+
+                tabWrap.addEventListener('dragleave', () => tabWrap.classList.remove('drag-over'));
+
+                tabWrap.addEventListener('drop', (e) => {
+                    if (!isEditMode) return;
+                    e.preventDefault();
+                    tabWrap.classList.remove('drag-over');
+
+                    if (draggedCatIndex !== null && draggedCatIndex !== index) {
+                        const movedCat = remoteCategories.splice(draggedCatIndex, 1)[0];
+                        remoteCategories.splice(index, 0, movedCat);
+
+                        localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+                        renderCategoryTabs();
+                        populateCategorySelect();
+
+                        sendToGoogleScript({
+                            action: 'reorder_categories',
+                            data: JSON.stringify(remoteCategories),
+                            t: Date.now()
+                        });
+                    }
+                });
+
                 const btn = document.createElement('button');
-                btn.className = `category-tab ${key === currentCategory ? 'active' : ''}`;
-                btn.textContent = getCategoryLabel(key);
-                btn.onclick = () => setCategory(key);
-                nav.appendChild(btn);
+                btn.className = `category-tab ${cat === currentCategory ? 'active' : ''}`;
+                btn.innerHTML = `<span>${cat}</span>`;
+                btn.onclick = () => {
+                    if (!isCatDragging) setCategory(cat);
+                };
+
+                const actions = document.createElement('div');
+                actions.className = 'cat-actions';
+                actions.innerHTML = `
+                    <button type="button" class="cat-mini-btn edit" title="${t('editTooltip')}" onclick="openEditCategoryModal(event, '${cat}')">
+                        <span class="material-symbols-outlined">edit</span>
+                    </button>
+                    <button type="button" class="cat-mini-btn delete" title="${t('deleteTooltip')}" onclick="deleteCategory(event, '${cat}')">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                `;
+
+                btn.appendChild(actions);
+                tabWrap.appendChild(btn);
+                nav.appendChild(tabWrap);
             });
+
+            // Кнопка '+' для добавления категории
+            const addBtn = document.createElement('button');
+            addBtn.className = 'category-add-tab-btn';
+            addBtn.title = t('addCatTooltip');
+            addBtn.onclick = openAddCategoryModal;
+            addBtn.innerHTML = '<span class="material-symbols-outlined">add</span>';
+            nav.appendChild(addBtn);
         }
 
         function populateCategorySelect() {
             const select = document.getElementById('siteCategory');
-            const prevVal = select.value || 'Личное';
+            const prevVal = select.value || (remoteCategories[0] || 'Личное');
             select.innerHTML = '';
-            CATEGORY_KEYS.filter(k => k !== 'Все').forEach(key => {
+            
+            remoteCategories.forEach(cat => {
                 const opt = document.createElement('option');
-                opt.value = key;
-                opt.textContent = getCategoryLabel(key);
+                opt.value = cat;
+                opt.textContent = cat;
                 select.appendChild(opt);
             });
             select.value = prevVal;
@@ -1047,7 +1276,7 @@
                     renderCards();
                 }
             } catch (err) {
-                console.warn('Sync failed:', err);
+                console.warn('Sync links failed:', err);
             }
         }
 
@@ -1159,6 +1388,7 @@
                 document.body.classList.remove('edit-mode');
                 document.getElementById('editModeToggleBtn').classList.remove('active-mode');
                 document.getElementById('editModeIcon').textContent = 'tune';
+                renderCategoryTabs();
                 renderCards();
             } else {
                 openPinModal();
@@ -1183,6 +1413,7 @@
                 document.body.classList.add('edit-mode');
                 document.getElementById('editModeToggleBtn').classList.add('active-mode');
                 document.getElementById('editModeIcon').textContent = 'check';
+                renderCategoryTabs();
                 renderCards();
             } else {
                 alert(t('pinWrong'));
@@ -1194,6 +1425,125 @@
         document.getElementById('pinInput').addEventListener('keydown', (e) => {
             if (e.key === 'Enter') verifyPin();
         });
+
+        // --- УПРАВЛЕНИЕ КАТЕГОРИЯМИ ---
+
+        function openAddCategoryModal() {
+            editingCatOldName = null;
+            document.getElementById('catModalTitle').textContent = t('newCatTitle');
+            document.getElementById('catModalIcon').textContent = 'playlist_add';
+            document.getElementById('catSaveBtn').textContent = t('catAddBtn');
+            document.getElementById('categoryNameInput').value = '';
+            document.getElementById('categoryNameInput').placeholder = t('catPlaceholder');
+            document.getElementById('categoryModalOverlay').classList.add('active');
+            document.getElementById('categoryNameInput').focus();
+        }
+
+        function openEditCategoryModal(event, catName) {
+            event.preventDefault();
+            event.stopPropagation();
+            editingCatOldName = catName;
+            document.getElementById('catModalTitle').textContent = t('editCatTitle');
+            document.getElementById('catModalIcon').textContent = 'edit';
+            document.getElementById('catSaveBtn').textContent = t('catSaveBtn');
+            document.getElementById('categoryNameInput').value = catName;
+            document.getElementById('categoryNameInput').placeholder = t('catPlaceholder');
+            document.getElementById('categoryModalOverlay').classList.add('active');
+            document.getElementById('categoryNameInput').focus();
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModalOverlay').classList.remove('active');
+            editingCatOldName = null;
+        }
+
+        document.getElementById('categoryNameInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') saveCategoryModal();
+        });
+
+        function saveCategoryModal() {
+            const catName = document.getElementById('categoryNameInput').value.trim();
+            if (!catName) return;
+
+            if (editingCatOldName) {
+                const idx = remoteCategories.indexOf(editingCatOldName);
+                if (idx !== -1) {
+                    remoteCategories[idx] = catName;
+
+                    currentServices.forEach(item => {
+                        if (item.category === editingCatOldName) {
+                            item.category = catName;
+                        }
+                    });
+                    localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+
+                    if (currentCategory === editingCatOldName) {
+                        currentCategory = catName;
+                        localStorage.setItem('homepage_selected_category', catName);
+                    }
+
+                    localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+                    renderCategoryTabs();
+                    populateCategorySelect();
+                    renderCards();
+
+                    sendToGoogleScript({
+                        action: 'edit_category',
+                        oldName: editingCatOldName,
+                        newName: catName,
+                        t: Date.now()
+                    });
+                }
+            } else {
+                if (!remoteCategories.includes(catName)) {
+                    remoteCategories.push(catName);
+                    localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+                    renderCategoryTabs();
+                    populateCategorySelect();
+
+                    sendToGoogleScript({
+                        action: 'add_category',
+                        name: catName,
+                        t: Date.now()
+                    });
+                }
+                setCategory(catName);
+            }
+
+            closeCategoryModal();
+        }
+
+        function deleteCategory(event, catName) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            remoteCategories = remoteCategories.filter(c => c !== catName);
+            localStorage.setItem('homepage_remote_categories', JSON.stringify(remoteCategories));
+
+            const fallback = remoteCategories[0] || 'Личное';
+            currentServices.forEach(item => {
+                if (item.category === catName) {
+                    item.category = fallback;
+                }
+            });
+            localStorage.setItem('homepage_links_db', JSON.stringify(currentServices));
+
+            if (currentCategory === catName) {
+                setCategory('Все');
+            } else {
+                renderCategoryTabs();
+                populateCategorySelect();
+                renderCards();
+            }
+
+            sendToGoogleScript({
+                action: 'delete_category',
+                name: catName,
+                t: Date.now()
+            });
+        }
+
+        // --- УПРАВЛЕНИЕ ССЫЛКАМИ (КУБИКАМИ) ---
 
         function initIconsGrid() {
             const grid = document.getElementById('iconsGrid');
@@ -1218,7 +1568,7 @@
             document.getElementById('siteTitle').value = '';
             document.getElementById('siteUrl').value = '';
             populateCategorySelect();
-            document.getElementById('siteCategory').value = currentCategory === 'Все' ? 'Личное' : currentCategory;
+            document.getElementById('siteCategory').value = currentCategory === 'Все' ? (remoteCategories[0] || 'Личное') : currentCategory;
             document.getElementById('siteColor').value = '#1a73e8';
             document.getElementById('siteColorHex').textContent = '#1a73e8';
             selectedIcon = 'link';
@@ -1238,7 +1588,7 @@
             document.getElementById('siteTitle').value = item.title;
             document.getElementById('siteUrl').value = item.url;
             populateCategorySelect();
-            document.getElementById('siteCategory').value = item.category || 'Личное';
+            document.getElementById('siteCategory').value = item.category || (remoteCategories[0] || 'Личное');
             document.getElementById('siteColor').value = item.color || '#1a73e8';
             document.getElementById('siteColorHex').textContent = item.color || '#1a73e8';
             selectedIcon = item.icon || 'link';
@@ -1330,6 +1680,8 @@
                 t: Date.now()
             });
         }
+
+        // --- НАСТРОЙКИ ---
 
         async function openSettingsModal() {
             document.getElementById('settingsModalOverlay').classList.add('active');
@@ -1587,6 +1939,7 @@
         setInterval(updateClock, 1000);
         const savedLayout = localStorage.getItem('homepage_layout_second') || 'grid';
         applyLayout(savedLayout);
+        fetchCategories();
         fetchServices();
     </script>
 </body>
